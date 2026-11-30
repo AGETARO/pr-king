@@ -9,7 +9,7 @@ from __future__ import annotations
 import calendar
 import datetime as dt
 import logging
-from concurrent.futures import ThreadPoolExecutor
+import time
 from urllib.parse import quote
 
 import feedparser
@@ -69,8 +69,12 @@ def fetch_news() -> list[dict]:
         return demo.news()
 
     def fetch():
-        with ThreadPoolExecutor(max_workers=len(FEEDS)) as ex:
-            results = list(ex.map(_fetch_feed, FEEDS))
+        # Google ニュースは同時に何本も取りに行くと 429（アクセス過多）になるので、1本ずつ間隔を空ける
+        results = []
+        for i, feed in enumerate(FEEDS):
+            if i and "news.google.com" in feed["url"]:
+                time.sleep(2)
+            results.append(_fetch_feed(feed))
         seen, merged = set(), []
         for item in (i for r in results for i in r):
             if item["title"] in seen:
