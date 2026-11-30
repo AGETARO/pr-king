@@ -234,10 +234,18 @@ function render() {
     <button ${page >= pages - 1 ? "disabled" : ""} data-p="${page + 1}">次へ</button>
     <button ${page >= pages - 1 ? "disabled" : ""} data-p="${pages - 1}">最後</button>` : "";
   const periods = [...new Set(rows.map((r) => r.period_end).filter(Boolean))].sort().slice(-3);
+  const priceDate = mode(rows.map((r) => r.date).filter(Boolean));
   document.getElementById("note").innerHTML =
     `和名をクリックするとYahoo!ファイナンスの個別ページ、コードをクリックすると指標グラフを開きます。銘柄名にマウスを重ねると判定の根拠を表示。<br>` +
-    `株価は日足終値ベース（データ元は約20分遅れ）。PER・PBR・配当利回りは最新株価で、ROE・ROA・EPS・BPSは最新決算（直近4四半期合計、なければ通期）から算出。` +
+    `株価は${priceDate ? ` <b>${priceDate}</b> の` : ""}日足（取引時間中は当日の途中値、データ元は約20分遅れ）。前日比はその前の営業日の終値との比較。PER・PBR・配当利回りは最新株価で、ROE・ROA・EPS・BPSは最新決算（直近4四半期合計、なければ通期）から算出。` +
     `決算期末：${periods.join("・") || "—"} など。信用残はJPX公表の週末残高。英名は決算取得時に取得（未取得の銘柄は空欄）。`;
+}
+
+// いちばん多い値（株価の日付の表示用）
+function mode(arr) {
+  const c = {};
+  arr.forEach((v) => { c[v] = (c[v] || 0) + 1; });
+  return Object.keys(c).sort((a, b) => c[b] - c[a])[0];
 }
 
 // ------------------------------------------------------------------ 操作

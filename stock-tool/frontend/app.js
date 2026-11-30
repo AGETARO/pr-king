@@ -113,8 +113,9 @@ function renderTable() {
     </tr>`).join("");
   const anyMeta = screen.results.find((r) => r.metrics?.period_end);
   const mdates = [...new Set(Object.values(margins).map((m) => m.date).filter(Boolean))];
+  const qt = Object.values(quotes).map((q) => q.time).filter(Boolean).sort().pop();
   document.getElementById("tableNote").textContent =
-    `指標は最新決算（${anyMeta ? `${anyMeta.metrics.basis || ""} 期末 ${anyMeta.metrics.period_end}` : "—"}）と現在値から算出。` +
+    `現在値は ${qt ? fmt.time(qt) : "—"} 時点（データ元は約20分遅れ。取引時間外は直近の終値）。指標は最新決算（${anyMeta ? `${anyMeta.metrics.basis || ""} 期末 ${anyMeta.metrics.period_end}` : "—"}）と現在値から算出。` +
     `信用残は週次公表値（${mdates.join("・") || "—"} 時点）。列見出しクリックで並べ替え。`;
 }
 

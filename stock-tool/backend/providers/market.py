@@ -56,7 +56,7 @@ def _fetch_quotes(codes: list[str]) -> list[dict]:
     out = []
     for code, sym in zip(codes, syms):
         try:
-            prev_close = float(daily_history(code)["Close"].iloc[-2 if _is_today_in_daily(code) else -1])
+            d = daily_history(code)
             price = volume = ts = None
             if not intraday.empty:
                 sub = intraday[sym] if isinstance(intraday.columns, pd.MultiIndex) else intraday
@@ -64,23 +64,24 @@ def _fetch_quotes(codes: list[str]) -> list[dict]:
                 if not sub.empty:
                     price = float(sub["Close"].iloc[-1])
                     volume = int(sub["Volume"].sum())
-                    ts = sub.index[-1].isoformat()
-            if price is None:  # 取引時間外などで分足がないときは直近終値
-                d = daily_history(code)
-                price, volume, ts = float(d["Close"].iloc[-1]), int(d["Volume"].iloc[-1]), d.index[-1].isoformat()
+                    ts = sub.index[-1]
+            if price is None:  # 取引時間外などで分足がないときは直近の終値
+                price, volume, ts = float(d["Close"].iloc[-1]), int(d["Volume"].iloc[-1]), d.index[-1]
+            # 前日比の基準は「株価の日付より前の営業日」の終値
+            # （取引時間外に直近終値と同じ日の終値を比べて 0% になるのを防ぐ）
+            price_date = pd.Timestamp(ts).date()
+            before = d[d.index.date < price_date]["Close"]
+            prev_close = float(before.iloc[-1]) if not before.empty else None
             out.append({"code": code, "name": name_of(code), "price": round(price, 1),
-                        "prev_close": round(prev_close, 1), "change": round(price - prev_close, 1),
+                        "prev_close": round(prev_close, 1) if prev_close else None,
+                        "change": round(price - prev_close, 1) if prev_close else None,
                         "change_pct": round((price / prev_close - 1) * 100, 2) if prev_close else None,
-                        "volume": volume, "time": ts, "source": "yahoo"})
+                        "volume": volume, "time": pd.Timestamp(ts).isoformat(),
+                        "date": price_date.isoformat(), "source": "yahoo"})
         except Exception as e:  # 1銘柄の失敗で全体を止めない
             log.warning("quote %s failed: %s", code, e)
             out.append({"code": code, "name": name_of(code), "error": str(e)})
     return out
-
-
-def _is_today_in_daily(code: str) -> bool:
-    d = daily_history(code)
-    return not d.empty and d.index[-1].date() == dt.date.today()
 
 
 # ---------------------------------------------------------------- 銘柄名
