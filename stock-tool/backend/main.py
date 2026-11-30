@@ -94,6 +94,7 @@ async def lifespan(app: FastAPI):
              asyncio.create_task(_loop(refresh_news, settings.news_interval)),
              asyncio.create_task(_loop(check_universe, 1800))]
     yield
+    universe_job.stop()  # 全銘柄の取得を打ち切って保存（Ctrl+C ですぐ止まるように）
     for t in tasks:
         t.cancel()
 

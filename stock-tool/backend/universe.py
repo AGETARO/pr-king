@@ -14,9 +14,9 @@ from __future__ import annotations
 import datetime as dt
 import json
 import logging
+import queue
 import threading
 import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import pandas as pd
 
@@ -60,14 +60,22 @@ class UniverseJob:
         self.status = {"state": "idle", "phase": "", "done": 0, "total": 0, "errors": []}
         self._lock = threading.Lock()
         self._thread: threading.Thread | None = None
+        self._stop = threading.Event()
 
     # ------------------------------------------------------------ 公開API
     def start(self, phases: tuple[str, ...] = ("listings", "prices", "margin", "fundamentals")) -> bool:
         if self._thread and self._thread.is_alive():
             return False
+        self._stop.clear()
         self._thread = threading.Thread(target=self._run, args=(phases,), daemon=True)
         self._thread.start()
         return True
+
+    def stop(self) -> None:
+        """サーバー終了時に呼ぶ。取得中の処理を打ち切り、途中経過を保存する。"""
+        self._stop.set()
+        if self._thread and self._thread.is_alive():
+            self._thread.join(timeout=5)
 
     @property
     def running(self) -> bool:
@@ -150,6 +158,8 @@ class UniverseJob:
         codes = sorted(self.rows)
         total = len(codes)
         for start in range(0, total, PRICE_CHUNK):
+            if self._stop.is_set():
+                return
             chunk = codes[start:start + PRICE_CHUNK]
             self._set("株価を取得中", start, total)
             try:
@@ -163,7 +173,7 @@ class UniverseJob:
                 except Exception as e:
                     self._error(f"{code} テクニカル計算失敗: {e}")
             if not settings.is_demo:
-                time.sleep(1.0)  # 取得元への負荷を抑える
+                self._stop.wait(1.0)  # 取得元への負荷を抑える
         self.meta["prices_at"] = _now()
         self._persist()
 
@@ -240,29 +250,49 @@ class UniverseJob:
                     return market._fetch_financials(code)
                 except Exception as e:
                     if "Too Many Requests" in str(e) or "Rate" in str(e):
-                        time.sleep(60 * (attempt + 1))
+                        if self._stop.wait(60 * (attempt + 1)):
+                            raise RuntimeError("停止しました")
                         continue
                     raise
             raise RuntimeError("アクセス制限（Too Many Requests）")
 
-        with ThreadPoolExecutor(max_workers=FUND_WORKERS) as ex:
-            futures = {}
-            for code in todo:
-                futures[ex.submit(fetch, code)] = code
-            for fut in as_completed(futures):
-                code = futures[fut]
-                done += 1
+        # 停止（Ctrl+C）ですぐ終われるよう、デーモンスレッド＋キューで処理する
+        # （ThreadPoolExecutor だと終了時に予約済みの全銘柄を処理し終えるまで待ってしまう）
+        jobs: queue.Queue = queue.Queue()
+        results: queue.Queue = queue.Queue()
+        for code in todo:
+            jobs.put(code)
+
+        def worker():
+            while not self._stop.is_set():
                 try:
-                    fin = fut.result()
-                    cache[code] = {"fetched_at": _now(), "fin": fin}
-                    with self._lock:
-                        self._apply_fundamental(self.rows[code], fin)
+                    code = jobs.get_nowait()
+                except queue.Empty:
+                    return
+                try:
+                    results.put((code, fetch(code), None))
                 except Exception as e:
-                    self._error(f"{code} 決算取得失敗: {e}")
-                self._set("決算データを取得中", done, total)
-                if done % 30 == 0:
-                    _save(FUND_CACHE_FILE, cache)
-                    self._persist()
+                    results.put((code, None, e))
+
+        for _ in range(FUND_WORKERS):
+            threading.Thread(target=worker, daemon=True).start()
+
+        while done < total and not self._stop.is_set():
+            try:
+                code, fin, err = results.get(timeout=1)
+            except queue.Empty:
+                continue
+            done += 1
+            if err is None:
+                cache[code] = {"fetched_at": _now(), "fin": fin}
+                with self._lock:
+                    self._apply_fundamental(self.rows[code], fin)
+            else:
+                self._error(f"{code} 決算取得失敗: {err}")
+            self._set("決算データを取得中", done, total)
+            if done % 30 == 0:
+                _save(FUND_CACHE_FILE, cache)
+                self._persist()
         _save(FUND_CACHE_FILE, cache)
         self.meta["fundamentals_at"] = _now()
 
