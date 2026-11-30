@@ -15,6 +15,12 @@ import pandas as pd
 
 from ..config import DEFAULT_WATCHLIST
 
+_EN_NAMES = {"7203": "Toyota Motor Corporation", "6758": "Sony Group Corporation",
+             "9984": "SoftBank Group Corp.", "8306": "Mitsubishi UFJ Financial Group, Inc.",
+             "9432": "Nippon Telegraph and Telephone Corporation", "6861": "Keyence Corporation",
+             "8035": "Tokyo Electron Limited", "4063": "Shin-Etsu Chemical Co., Ltd.",
+             "9983": "Fast Retailing Co., Ltd.", "7974": "Nintendo Co., Ltd."}
+
 _BASE_PRICE = {"7203": 2800, "6758": 3400, "9984": 9000, "8306": 1800, "9432": 150,
                "6861": 60000, "8035": 25000, "4063": 5500, "9983": 48000, "7974": 10000}
 
@@ -66,7 +72,7 @@ def financials(code: str) -> dict:
             "equity_prev": equity * 0.95, "total_assets": assets, "total_assets_prev": assets * 0.96,
             "revenue": revenue, "operating_income": revenue * rng.uniform(0.03, 0.3),
             "shares": shares, "dividend_per_share": price * rng.uniform(0.005, 0.04),
-            "name": DEFAULT_WATCHLIST.get(code, f"銘柄{code}"), "source": "demo"}
+            "name_en": _EN_NAMES.get(code, f"Demo Corporation {code}"), "source": "demo"}
 
 
 def margin(code: str) -> dict:

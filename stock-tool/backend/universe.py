@@ -196,6 +196,7 @@ class UniverseJob:
             row.update(price=round(close, 1), change_pct=round((close / prev - 1) * 100, 2) if prev else None,
                        date=df.index[-1].strftime("%Y-%m-%d"), tech=tech["score"],
                        tech_signals=[s["text"] for s in tech["signals"]],
+                       flags=[s["key"] for s in tech["signals"]],
                        rsi=_r(last.get("rsi14"), 1), pctb=_r(last.get("bb_pct_b"), 3))
             self._rescore(row)
 
@@ -273,6 +274,8 @@ class UniverseJob:
         row.update(per=m["per"], pbr=m["pbr"], roe=m["roe"], roa=m["roa"], eps=m["eps"], bps=m["bps"],
                    dy=m["dividend_yield"], period_end=m["period_end"], basis=fin.get("basis"),
                    fund=fs["score"], fund_signals=[s["text"] for s in fs["signals"]], _fin=True)
+        if fin.get("name_en"):
+            row["name_en"] = fin["name_en"]
         row["_raw"] = {k: fin.get(k) for k in ("net_income", "equity", "equity_prev", "total_assets",
                                                 "total_assets_prev", "shares", "dividend_per_share",
                                                 "revenue", "operating_income", "period_end", "sector")}

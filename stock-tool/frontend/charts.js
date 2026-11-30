@@ -84,7 +84,8 @@ async function loadDetail() {
   const d = await api.get(`/api/stock/${code}`);
   const m = d.metrics || {};
   const q = (await api.get("/api/quotes")).quotes.find((x) => x.code === code);
-  document.getElementById("title").innerHTML = `<b>${esc(d.name)}</b>
+  document.getElementById("title").innerHTML = `<a href="${yahooUrl(code)}" target="_blank" rel="noopener" title="Yahoo!ファイナンスで開く"><b>${esc(d.name)}</b><span class="ext">↗</span></a>
+    ${d.name_en ? `<span class="name-en" style="margin-left:6px">${esc(d.name_en)}</span>` : ""}
     <span class="num" style="margin-left:8px">${fmt.n(q?.price ?? d.price, 1)}円</span>
     ${q ? `<span class="${fmt.cls(q.change)}">${fmt.signed(q.change, 1)}（${fmt.signed(q.change_pct, 2)}%）</span>` : ""}`;
   document.getElementById("period").textContent = m.period_end ? `${m.basis || ""} 期末 ${m.period_end}` : "";

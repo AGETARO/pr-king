@@ -92,7 +92,8 @@ function renderTable() {
     <td><button class="icon" data-del="${r.code}" title="削除">✕</button></td></tr>` : `
     <tr>
       <td><a href="charts.html?code=${r.code}">${esc(r.code)}</a></td>
-      <td>${esc(r.name)}</td>
+      <td class="name-cell"><a href="${yahooUrl(r.code)}" target="_blank" rel="noopener" title="Yahoo!ファイナンスで開く">${esc(r.name)}<span class="ext">↗</span></a>
+        ${r.name_en ? `<div class="en">${esc(r.name_en)}</div>` : ""}</td>
       <td class="num">${fmt.n(r.price, 1)}</td>
       <td class="num ${fmt.cls(r.change_pct)}">${fmt.signed(r.change_pct, 2)}%</td>
       <td class="num"><span class="score-bar ${fmt.cls(r.total_score)}">${fmt.signed(r.total_score)}</span></td>

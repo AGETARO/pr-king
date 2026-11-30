@@ -45,6 +45,11 @@ const fmt = {
   },
 };
 
+// Yahoo!ファイナンスの個別銘柄ページ
+function yahooUrl(code) {
+  return `https://finance.yahoo.co.jp/quote/${encodeURIComponent(code)}.T`;
+}
+
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }

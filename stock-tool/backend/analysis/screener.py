@@ -35,7 +35,7 @@ def analyze(code: str, price: float | None = None) -> dict:
 
     total = round(tech["score"] * TECH_WEIGHT + fund["score"] * FUND_WEIGHT, 1)
     verdict = "buy" if total >= BUY_THRESHOLD else "sell" if total <= SELL_THRESHOLD else "hold"
-    return {"code": code, "name": fin_raw.get("name") or market.name_of(code), "price": price,
+    return {"code": code, "name": market.name_of(code), "name_en": fin_raw.get("name_en"), "price": price,
             "total_score": total, "verdict": verdict, "technical": tech, "fundamental": fund,
             "metrics": metrics,
             "bollinger_alert": technical.bollinger_alert(ind, settings.bb_alert_threshold)}

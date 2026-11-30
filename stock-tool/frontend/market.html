@@ -20,46 +20,43 @@
         <button data-seg="prime" class="active">プライム <span class="muted" data-count="prime"></span></button>
         <button data-seg="standard">スタンダード <span class="muted" data-count="standard"></span></button>
         <button data-seg="growth">グロース <span class="muted" data-count="growth"></span></button>
+        <button data-seg="all">全市場 <span class="muted" data-count="all"></span></button>
       </span>
       <span class="right row small">
         <button id="refreshPrices" title="株価・テクニカル・信用残を更新（数分）">株価を更新</button>
         <button id="refreshAll" title="銘柄一覧・決算も含めて更新（決算は7日以上前のものだけ再取得）">すべて更新</button>
-        <button id="csvBtn">CSV出力</button>
+        <button id="csvBtn" title="いま表示している抽出結果をCSVで保存">CSV出力</button>
       </span>
     </h2>
     <div class="panel-body">
       <div id="jobStatus" class="small"></div>
       <div class="progress" id="progress" hidden><i></i></div>
-      <form class="row filters" id="filters" style="margin-top:10px">
-        <input name="q" placeholder="コード・銘柄名" style="width:160px">
-        <select name="sector"><option value="">全業種</option></select>
-        <select name="verdict">
-          <option value="">判定：すべて</option><option value="buy">買い候補</option>
-          <option value="sell">売り候補</option><option value="bb">ボリンジャー接近</option>
-        </select>
-        <label class="small">PER ≤ <input name="perMax" type="number" step="0.1" style="width:70px"></label>
-        <label class="small">PBR ≤ <input name="pbrMax" type="number" step="0.1" style="width:70px"></label>
-        <label class="small">ROE ≥ <input name="roeMin" type="number" step="0.1" style="width:70px"></label>
-        <label class="small">配当 ≥ <input name="dyMin" type="number" step="0.1" style="width:70px"></label>
-        <button type="reset">条件クリア</button>
-        <span class="muted small" id="hitCount" style="margin-left:auto"></span>
-      </form>
     </div>
+
+    <form id="filters" class="panel-body screen-form" autocomplete="off">
+      <div class="row">
+        <input name="q" type="search" placeholder="検索：コード・和名・英名・業種（スペース区切りでAND）" class="search">
+        <select name="sector"><option value="">全業種</option></select>
+        <label class="small muted">並べ替え
+          <select name="sort" id="sortSel"></select>
+        </label>
+        <button type="button" id="sortDirBtn" title="昇順／降順を切り替え">▼ 大きい順</button>
+        <button type="reset">条件をすべてクリア</button>
+        <span class="hit" id="hitCount"></span>
+      </div>
+
+      <div class="presets" id="presets"></div>
+
+      <details id="rangeBox">
+        <summary>詳細条件（各指標の範囲を指定） <span class="muted small" id="rangeCount"></span></summary>
+        <div class="range-grid" id="ranges"></div>
+        <div class="small muted">空欄は条件なし。値を入れた指標はデータがない銘柄を除外します。</div>
+      </details>
+    </form>
+
     <div class="scroll-x">
       <table id="mktTable" class="dense">
-        <thead><tr>
-          <th data-sort="code">コード</th><th data-sort="name">銘柄</th><th data-sort="sector">業種</th>
-          <th class="num" data-sort="price">株価</th><th class="num" data-sort="change_pct">前日比</th>
-          <th class="num" data-sort="total">総合</th>
-          <th class="num" data-sort="tech">テク</th><th class="num" data-sort="fund">ファンダ</th>
-          <th class="num" data-sort="rsi">RSI</th><th class="num" data-sort="pctb">%b</th>
-          <th class="num" data-sort="per">PER</th><th class="num" data-sort="pbr">PBR</th>
-          <th class="num" data-sort="roe">ROE%</th><th class="num" data-sort="roa">ROA%</th>
-          <th class="num" data-sort="eps">EPS</th><th class="num" data-sort="bps">BPS</th>
-          <th class="num" data-sort="dy">配当%</th>
-          <th class="num" data-sort="mbuy">信用買残</th><th class="num" data-sort="msell">信用売残</th>
-          <th class="num" data-sort="mratio">倍率</th><th></th>
-        </tr></thead>
+        <thead><tr id="headRow"></tr></thead>
         <tbody></tbody>
       </table>
     </div>

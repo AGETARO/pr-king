@@ -84,9 +84,26 @@ def _is_today_in_daily(code: str) -> bool:
 
 
 # ---------------------------------------------------------------- 銘柄名
+def _listing_names() -> dict[str, str]:
+    """全銘柄ジョブが保存した JPX 上場銘柄一覧（和名）を読む。"""
+    def load():
+        import json
+        from ..config import DATA_DIR
+        try:
+            items = json.loads((DATA_DIR / "listings.json").read_text(encoding="utf-8"))["items"]
+            return {i["code"]: i["name"] for i in items}
+        except Exception:
+            return {}
+    return cache.get_or_set("listing_names", 3600, load)
+
+
 def name_of(code: str) -> str:
+    """和名。既定の監視銘柄 → JPX 一覧 → Yahoo（英名）の順に探す。"""
     if code in DEFAULT_WATCHLIST:
         return DEFAULT_WATCHLIST[code]
+    jp = _listing_names().get(code)
+    if jp:
+        return jp
     if settings.is_demo:
         return f"銘柄{code}"
     try:
@@ -175,4 +192,5 @@ def _fetch_financials(code: str, with_info: bool = True) -> dict:
             "operating_income": op, "equity": equity, "equity_prev": equity_prev,
             "total_assets": assets, "total_assets_prev": assets_prev, "shares": shares,
             "dividend_per_share": info.get("dividendRate") or info.get("trailingAnnualDividendRate"),
-            "sector": info.get("sector"), "name": info.get("longName"), "source": "yahoo"}
+            "sector": info.get("sector"), "name_en": info.get("longName") or info.get("shortName"),
+            "source": "yahoo"}

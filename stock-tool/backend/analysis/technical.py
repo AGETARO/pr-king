@@ -79,56 +79,56 @@ def technical_score(ind: pd.DataFrame) -> dict:
     last, prev = ind.iloc[-1], ind.iloc[-2]
     score, signals = 0, []
 
-    def add(points: int, text: str):
+    def add(points: int, text: str, key: str):
         nonlocal score
         score += points
-        signals.append({"points": points, "text": text})
+        signals.append({"points": points, "text": text, "key": key})
 
     r = _f(last["rsi14"])
     if r is not None:
         if r <= 30:
-            add(20, f"RSI {r:.0f}：売られすぎ")
+            add(20, f"RSI {r:.0f}：売られすぎ", "rsi_low")
         elif r >= 70:
-            add(-20, f"RSI {r:.0f}：買われすぎ")
+            add(-20, f"RSI {r:.0f}：買われすぎ", "rsi_high")
 
     pb = _f(last["bb_pct_b"])
     if pb is not None:
         if pb <= 0.05:
-            add(15, "ボリンジャー -2σ 付近（反発候補）")
+            add(15, "ボリンジャー -2σ 付近（反発候補）", "bb_low")
         elif pb >= 0.95:
-            add(-15, "ボリンジャー +2σ 付近（過熱）")
+            add(-15, "ボリンジャー +2σ 付近（過熱）", "bb_high")
 
     if _f(prev["macd"]) is not None and _f(last["macd"]) is not None:
         if prev["macd"] <= prev["signal"] and last["macd"] > last["signal"]:
-            add(20, "MACD ゴールデンクロス")
+            add(20, "MACD ゴールデンクロス", "macd_gc")
         elif prev["macd"] >= prev["signal"] and last["macd"] < last["signal"]:
-            add(-20, "MACD デッドクロス")
+            add(-20, "MACD デッドクロス", "macd_dc")
 
     s5, s25, ps5, ps25 = (_f(last["sma5"]), _f(last["sma25"]), _f(prev["sma5"]), _f(prev["sma25"]))
     if None not in (s5, s25, ps5, ps25):
         if ps5 <= ps25 and s5 > s25:
-            add(15, "5日線が25日線を上抜け（GC）")
+            add(15, "5日線が25日線を上抜け（GC）", "ma_gc")
         elif ps5 >= ps25 and s5 < s25:
-            add(-15, "5日線が25日線を下抜け（DC）")
+            add(-15, "5日線が25日線を下抜け（DC）", "ma_dc")
 
     s75 = _f(last["sma75"])
     if s25 is not None and s75 is not None:
         if last["Close"] > s25 > s75:
-            add(10, "上昇トレンド（終値 > 25日線 > 75日線）")
+            add(10, "上昇トレンド（終値 > 25日線 > 75日線）", "uptrend")
         elif last["Close"] < s25 < s75:
-            add(-10, "下降トレンド（終値 < 25日線 < 75日線）")
+            add(-10, "下降トレンド（終値 < 25日線 < 75日線）", "downtrend")
 
     k, d = _f(last["stoch_k"]), _f(last["stoch_d"])
     if k is not None and d is not None:
         if k < 20 and k > d:
-            add(10, "ストキャスティクス 低位で上向き")
+            add(10, "ストキャスティクス 低位で上向き", "stoch_up")
         elif k > 80 and k < d:
-            add(-10, "ストキャスティクス 高位で下向き")
+            add(-10, "ストキャスティクス 高位で下向き", "stoch_down")
 
     vm = _f(last["vol_ma20"])
     if vm and last["Volume"] > vm * 2:
         direction = 1 if last["Close"] >= prev["Close"] else -1
-        add(5 * direction, f"出来高急増（20日平均の{last['Volume'] / vm:.1f}倍）")
+        add(5 * direction, f"出来高急増（20日平均の{last['Volume'] / vm:.1f}倍）", "vol_spike")
 
     latest = {k: _f(last[k]) for k in ("Close", "rsi14", "macd", "signal", "bb_upper", "bb_mid",
                                          "bb_lower", "bb_pct_b", "sma5", "sma25", "sma75")}
