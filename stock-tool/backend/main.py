@@ -22,6 +22,7 @@ from .providers import margin as margin_p
 from .providers import market, news
 from .trading.autotrader import AutoTrader, in_market_hours
 from .trading.broker import Order, make_broker
+from .universe import job as universe_job
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("stock-tool")
@@ -81,10 +82,17 @@ async def _loop(fn, interval: int):
         await asyncio.sleep(interval)
 
 
+def check_universe() -> None:
+    """全銘柄データが古ければ（大引け後に未更新なら）更新ジョブを開始する。"""
+    if settings.universe_auto and not universe_job.running and universe_job.needs_refresh():
+        universe_job.start()
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     tasks = [asyncio.create_task(_loop(refresh_prices, settings.price_interval)),
-             asyncio.create_task(_loop(refresh_news, settings.news_interval))]
+             asyncio.create_task(_loop(refresh_news, settings.news_interval)),
+             asyncio.create_task(_loop(check_universe, 1800))]
     yield
     for t in tasks:
         t.cancel()
@@ -183,6 +191,29 @@ def remove_watch(code: str):
 async def force_refresh():
     await asyncio.to_thread(refresh_prices)
     return {"ok": True, "updated_at": state["screen_at"]}
+
+
+# ------------------------------------------------------------------ 全銘柄
+@app.get("/api/universe")
+def get_universe(market: str | None = None):
+    if market and market not in ("prime", "standard", "growth"):
+        raise HTTPException(400, "market は prime / standard / growth")
+    return universe_job.snapshot(market)
+
+
+@app.get("/api/universe/status")
+def get_universe_status():
+    snap = universe_job.snapshot("__none__")
+    return {k: snap[k] for k in ("status", "meta", "counts")}
+
+
+@app.post("/api/universe/refresh")
+def refresh_universe(scope: str = "all"):
+    phases = {"all": ("listings", "prices", "margin", "fundamentals"),
+              "prices": ("prices", "margin")}.get(scope)
+    if not phases:
+        raise HTTPException(400, "scope は all / prices")
+    return {"started": universe_job.start(phases)}
 
 
 # ------------------------------------------------------------------ 売買

@@ -103,3 +103,17 @@ def news() -> list[dict]:
                     "published": (now - dt.timedelta(minutes=17 * i)).isoformat(timespec="seconds"),
                     "summary": "DATA_MODE=demo のため擬似ニュースを表示しています。"})
     return out
+
+
+def listings() -> list[dict]:
+    """全銘柄ページ確認用の擬似上場銘柄一覧（3市場で計300銘柄）。"""
+    sectors = ["輸送用機器", "電気機器", "情報・通信業", "銀行業", "小売業", "化学", "サービス業", "医薬品"]
+    rng = random.Random(42)
+    out = [{"code": c, "name": n, "market": "prime", "sector": rng.choice(sectors)}
+           for c, n in DEFAULT_WATCHLIST.items()]
+    for seg, count, start in (("prime", 140, 1300), ("standard", 100, 3000), ("growth", 50, 5000)):
+        for i in range(count):
+            code = str(start + i * 7)
+            out.append({"code": code, "name": f"デモ{seg[:1].upper()}社{i + 1:03d}", "market": seg,
+                        "sector": rng.choice(sectors)})
+    return out

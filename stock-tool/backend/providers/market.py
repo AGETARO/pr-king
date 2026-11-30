@@ -131,15 +131,17 @@ def financials(code: str) -> dict:
     return cache.get_or_set(f"fin:{code}", 6 * 3600, lambda: _fetch_financials(code))
 
 
-def _fetch_financials(code: str) -> dict:
+def _fetch_financials(code: str, with_info: bool = True) -> dict:
     t = _yf().Ticker(symbol(code))
     q_is, q_bs = t.quarterly_income_stmt, t.quarterly_balance_sheet
-    a_is, a_bs = t.income_stmt, t.balance_sheet
+    # 通期決算は四半期データが足りないときだけ取得（全銘柄取得時のアクセス数を抑える）
+    a_is = a_bs = None
     info = {}
-    try:
-        info = t.info or {}
-    except Exception as e:
-        log.info("info %s failed: %s", code, e)
+    if with_info:
+        try:
+            info = t.info or {}
+        except Exception as e:
+            log.info("info %s failed: %s", code, e)
 
     def ttm(key):
         if q_is is None or q_is.shape[1] < 4:
@@ -150,10 +152,14 @@ def _fetch_financials(code: str) -> dict:
     ni, rev, op = ttm("net_income"), ttm("revenue"), ttm("operating_income")
     basis = "TTM(直近4四半期)"
     if ni is None:
+        a_is = t.income_stmt
         ni, rev, op = _row(a_is, "net_income"), _row(a_is, "revenue"), _row(a_is, "operating_income")
         basis = "通期"
 
-    bs = q_bs if q_bs is not None and not q_bs.empty else a_bs
+    if q_bs is not None and not q_bs.empty:
+        bs = q_bs
+    else:
+        bs = a_bs = t.balance_sheet
     period_end = str(bs.columns[0].date()) if bs is not None and not bs.empty else None
     equity, assets = _row(bs, "equity"), _row(bs, "total_assets")
     # 前年同期末（四半期なら4期前、通期なら前期）で平均を取る
@@ -162,7 +168,7 @@ def _fetch_financials(code: str) -> dict:
 
     # "Ordinary Shares Number" は自己株式控除後。"Share Issued" しかない場合は自己株式を引く
     shares = _row(bs, "shares")
-    if shares and "Ordinary Shares Number" not in bs.index:
+    if shares and bs is not None and "Ordinary Shares Number" not in bs.index:
         shares -= _row(bs, "treasury") or 0
     shares = shares or info.get("sharesOutstanding")
     return {"period_end": period_end, "basis": basis, "net_income": ni, "revenue": rev,

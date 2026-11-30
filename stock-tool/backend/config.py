@@ -59,6 +59,9 @@ class Settings:
     autotrade_max_order_jpy: int = field(default_factory=lambda: int(os.getenv("AUTOTRADE_MAX_ORDER_JPY", "300000")))
     autotrade_max_daily_orders: int = field(default_factory=lambda: int(os.getenv("AUTOTRADE_MAX_DAILY_ORDERS", "5")))
 
+    # 全銘柄データを自動更新する（起動時・大引け後）。false なら画面のボタンで手動更新
+    universe_auto: bool = field(default_factory=lambda: _env_bool("UNIVERSE_AUTO", True))
+
     @property
     def is_demo(self) -> bool:
         return self.data_mode.lower() == "demo"

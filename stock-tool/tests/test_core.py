@@ -1,6 +1,7 @@
 import os
 
 os.environ["DATA_MODE"] = "demo"
+os.environ["UNIVERSE_AUTO"] = "false"
 
 import numpy as np
 import pandas as pd

@@ -122,3 +122,12 @@ button.icon:hover { color: var(--up); }
 .metric .label { font-size: 11px; color: var(--muted); }
 .metric .value { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .disclaimer { grid-column: 1 / -1; font-size: 11px; color: var(--muted); }
+
+/* 全銘柄ページ */
+.seg-tabs button { font-size: 13px; padding: 4px 12px; }
+.progress { height: 6px; background: var(--line); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+.progress i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .4s; }
+th[data-dir]:not([data-dir=""])::after { content: attr(data-dir); margin-left: 3px; color: var(--accent); }
+table.dense td { padding: 4px 8px; white-space: nowrap; font-size: 13px; }
+table.dense td:nth-child(2) { max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+button:disabled { opacity: .45; cursor: default; }

@@ -16,6 +16,7 @@ uvicorn backend.main:app --port 8000
 
 - ダッシュボード: http://localhost:8000/
 - 指標グラフ: http://localhost:8000/charts.html
+- 全銘柄: http://localhost:8000/market.html
 - API 一覧: http://localhost:8000/docs
 
 ネットに出られない環境で画面を確認するときは `DATA_MODE=demo` で擬似データを使えます。
@@ -32,6 +33,7 @@ uvicorn backend.main:app --port 8000
 | 信用残 | JPX が週次で公表する信用買残・売残・信用倍率（Yahoo!ファイナンスの信用残ページから取得） | 1時間（元データは週1回更新） |
 | ニュース | Yahoo!ニュース経済 RSS、Google ニュース経由で Yahoo!ファイナンス・日経・Bloomberg・SBI証券関連の見出し。監視銘柄に関係する記事に印を付ける | 600秒（`NEWS_INTERVAL`） |
 | 指標グラフ | ローソク足＋ボリンジャー＋移動平均＋出来高、RSI、MACD、信用残推移、銘柄間の指標比較、PBR×ROEマップ | 60秒 |
+| 全銘柄一覧 | プライム・スタンダード・グロースの全内国株について、テク・ファンダ・RSI・%b・PER・PBR・ROE・ROA・EPS・BPS・配当・信用残を一覧表示。絞り込み・並べ替え・CSV出力。銘柄一覧と信用残は JPX の公開ファイル、株価・決算は Yahoo Finance | 起動時と大引け後（15:45以降）に自動更新。決算は7日キャッシュ（初回取得は数時間） |
 | 売買 | 模擬売買（100株単位、成行/指値、現金300万円から開始）。口座・注文履歴は `data/paper_account.json` | — |
 | 自動売買（土台） | スコアに応じた発注ルール、1注文の上限金額、1日の注文数上限、取引時間チェック。OFF の間は提案のみ記録 | 60秒 |
 
