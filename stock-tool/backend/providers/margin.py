@@ -42,7 +42,7 @@ def parse_margin_table(html: str) -> list[dict]:
     想定する列の並び（Yahoo!ファイナンス）: 日付 / 売残 / 前週比 / 買残 / 前週比 / 信用倍率
     ヘッダーの文言から列位置を決め、見つからなければ上記の並びを仮定する。
     """
-    soup = BeautifulSoup(html, "lxml")
+    soup = BeautifulSoup(html, "html.parser")
     rows: list[dict] = []
     for table in soup.find_all("table"):
         header = [th.get_text(strip=True) for th in table.find_all("th")]
