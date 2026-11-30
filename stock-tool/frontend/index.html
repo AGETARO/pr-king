@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本株 分析ダッシュボード</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>日本株 分析・売買</h1>
+  <nav><a href="/" class="active">ダッシュボード</a><a href="charts.html">指標グラフ</a></nav>
+  <div class="status" id="status"></div>
+</header>
+
+<main>
+  <div class="col">
+    <section class="panel">
+      <h2>ボリンジャーバンド 接近アラート <span class="right small muted" id="bbInfo"></span></h2>
+      <div class="panel-body"><div class="alerts" id="alerts"><span class="muted">読み込み中…</span></div></div>
+    </section>
+
+    <div class="candidates">
+      <section class="panel">
+        <h2><span class="up">▲</span> 買い候補</h2>
+        <div class="panel-body" id="buyList"></div>
+      </section>
+      <section class="panel">
+        <h2><span class="down">▼</span> 売り候補</h2>
+        <div class="panel-body" id="sellList"></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>監視銘柄
+        <span class="right row">
+          <form class="inline" id="addForm">
+            <input id="addCode" style="width:120px" placeholder="コード 例:7203" maxlength="4" required>
+            <button>追加</button>
+          </form>
+          <button id="refreshBtn" title="今すぐ更新">更新</button>
+        </span>
+      </h2>
+      <div class="scroll-x">
+        <table id="watchTable">
+          <thead><tr>
+            <th data-sort="code">コード</th><th data-sort="name">銘柄</th>
+            <th class="num" data-sort="price">現在値</th><th class="num" data-sort="change_pct">前日比</th>
+            <th class="num" data-sort="total_score">総合</th><th>判定</th>
+            <th class="num" data-sort="tech">テク</th><th class="num" data-sort="fund">ファンダ</th>
+            <th class="num" data-sort="rsi">RSI</th><th>%b</th>
+            <th class="num" data-sort="per">PER</th><th class="num" data-sort="pbr">PBR</th>
+            <th class="num" data-sort="roe">ROE%</th><th class="num" data-sort="roa">ROA%</th>
+            <th class="num" data-sort="eps">EPS</th><th class="num" data-sort="bps">BPS</th>
+            <th class="num" data-sort="dy">配当%</th>
+            <th class="num" data-sort="mbuy">信用買残</th><th class="num" data-sort="msell">信用売残</th>
+            <th class="num" data-sort="mratio">倍率</th><th></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="panel-body small muted" id="tableNote"></div>
+    </section>
+
+    <section class="panel">
+      <h2>売買 <span class="right small" id="brokerInfo"></span></h2>
+      <div class="panel-body">
+        <form class="inline" id="orderForm">
+          <input name="code" placeholder="コード" maxlength="4" required>
+          <select name="side"><option value="buy">買い</option><option value="sell">売り</option></select>
+          <input name="quantity" type="number" min="100" step="100" value="100" required> 株
+          <select name="order_type"><option value="market">成行</option><option value="limit">指値</option></select>
+          <input name="limit_price" type="number" step="0.1" placeholder="指値">
+          <button class="primary">注文</button>
+        </form>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px" class="small">
+          <div><b>口座</b><div id="account" style="margin-top:6px"></div></div>
+          <div>
+            <b>自動売買</b> <button id="autoBtn" class="small"></button>
+            <div class="muted" style="margin:4px 0">OFFの間は「発注するとしたら」の提案のみ記録します。</div>
+            <div id="autoLog" style="max-height:180px;overflow:auto"></div>
+          </div>
+        </div>
+        <div style="margin-top:12px" class="small"><b>注文履歴</b><div id="orders" class="scroll-x"></div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="panel">
+      <h2>市場ニュース
+        <span class="right tabs" id="newsTabs">
+          <button data-f="all" class="active">すべて</button>
+          <button data-f="related">監視銘柄</button>
+        </span>
+      </h2>
+      <ul class="news-list" id="news"><li class="muted">読み込み中…</li></ul>
+    </section>
+    <section class="panel">
+      <h2>アラート履歴</h2>
+      <div class="panel-body small" id="alertHistory" style="max-height:300px;overflow:auto"></div>
+    </section>
+  </div>
+</main>
+
+<script src="common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
