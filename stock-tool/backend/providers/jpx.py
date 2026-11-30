@@ -21,12 +21,16 @@ from .margin import UA
 
 log = logging.getLogger(__name__)
 
-LISTING_URL = os.getenv(
-    "JPX_LISTING_URL",
-    "https://www.jpx.co.jp/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_j.xls")
+# 一覧ページからダウンロードリンクを探す（ファイルの URL は JPX 側で変わることがあるため）
+LISTING_PAGE_URL = os.getenv(
+    "JPX_LISTING_PAGE_URL", "https://www.jpx.co.jp/markets/statistics-equities/misc/01.html")
+LISTING_URL = os.getenv("JPX_LISTING_URL", "")  # 指定するとページを見ずにこのファイルを使う
 MARGIN_PAGE_URL = os.getenv(
     "JPX_MARGIN_PAGE_URL", "https://www.jpx.co.jp/markets/statistics-equities/margin/05.html")
+MARGIN_INDEX_URL = "https://www.jpx.co.jp/markets/statistics-equities/margin/index.html"
 MARGIN_FILE_URL = os.getenv("JPX_MARGIN_FILE_URL", "")  # 指定するとページ解析をせずこのファイルを使う
+
+FILE_RE = r"\.(?:xlsx?|csv|zip)(?:\?[^\"']*)?$"
 
 SEGMENTS = {"prime": "プライム", "standard": "スタンダード", "growth": "グロース"}
 
@@ -39,7 +43,7 @@ def _get(url: str) -> bytes:
 
 def _read_table(content: bytes, url: str) -> list[pd.DataFrame]:
     """xls / xlsx / csv をヘッダーなしの DataFrame（シートごと）として読む。"""
-    low = url.lower()
+    low = url.lower().split("?")[0]
     if low.endswith(".csv"):
         for enc in ("cp932", "utf-8-sig"):
             try:
@@ -94,18 +98,70 @@ def parse_listings(frames: list[pd.DataFrame]) -> list[dict]:
     raise RuntimeError("上場銘柄一覧の列（コード・銘柄名・市場区分）が見つかりません")
 
 
+def page_links(html: str, base: str) -> list[tuple[str, str]]:
+    """ページ内の <a> を (絶対URL, リンク文字列) で返す。"""
+    out = []
+    for m in re.finditer(r'<a\b[^>]*?href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', html, flags=re.I | re.S):
+        text = re.sub(r"<[^>]+>", "", m[2])
+        out.append((urljoin(base, m[1].strip()), _clean(text)))
+    return out
+
+
+def find_listing_file_url(html: str, base: str) -> str:
+    files = [u for u, _ in page_links(html, base) if re.search(FILE_RE, u, re.I)]
+    for u in files:                       # 日本語版ファイル（data_j.xls）を優先
+        if "data_j" in u.lower():
+            return u
+    if files:
+        return files[0]
+    raise RuntimeError(f"上場銘柄一覧のダウンロードリンクが {base} に見つかりません")
+
+
 def listings() -> list[dict]:
-    content = _get(LISTING_URL)
-    return parse_listings(_read_table(content, LISTING_URL))
+    url = LISTING_URL or find_listing_file_url(_get_text(LISTING_PAGE_URL), LISTING_PAGE_URL)
+    log.info("JPX listing file: %s", url)
+    return parse_listings(_read_table(_get(url), url))
+
+
+def _get_text(url: str) -> str:
+    raw = _get(url)
+    for enc in ("utf-8", "cp932"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", "ignore")
 
 
 # ------------------------------------------------------------------ 信用取引週末残高
 def find_margin_file_url(html: str, base: str) -> str:
     """一覧ページから最新の Excel/CSV へのリンクを探す（ページ上部が最新の想定）。"""
-    links = re.findall(r'href="([^"]+\.(?:xlsx?|csv|zip))"', html, flags=re.I)
+    links = [u for u, _ in page_links(html, base) if re.search(FILE_RE, u, re.I)]
     if not links:
-        raise RuntimeError("信用残ファイルへのリンクが見つかりません。.env の JPX_MARGIN_FILE_URL に直接指定してください")
-    return urljoin(base, links[0])
+        raise RuntimeError(f"信用残ファイル（Excel/CSV）へのリンクが {base} に見つかりません")
+    return links[0]
+
+
+def _discover_margin_file() -> str:
+    """銘柄別信用取引週末残高のファイルを探す。
+
+    設定ページにファイルがなければ、信用取引の目次ページから「銘柄別」を含むリンクをたどる。
+    """
+    tried = []
+    pages = [MARGIN_PAGE_URL]
+    try:
+        idx = _get_text(MARGIN_INDEX_URL)
+        pages += [u for u, t in page_links(idx, MARGIN_INDEX_URL)
+                  if "銘柄別" in t and u.endswith(".html") and u not in pages]
+    except Exception as e:
+        tried.append(f"{MARGIN_INDEX_URL}（{e}）")
+    for page in pages[:6]:
+        try:
+            return find_margin_file_url(_get_text(page), page)
+        except Exception as e:
+            tried.append(f"{page}（{e}）")
+    raise RuntimeError("信用残ファイルが見つかりません。JPXサイトでファイルのURLを確認し、"
+                       ".env の JPX_MARGIN_FILE_URL に指定してください。確認したページ: " + " / ".join(tried))
 
 
 def parse_margin(frames: list[pd.DataFrame]) -> dict[str, dict]:
@@ -160,9 +216,8 @@ def parse_margin(frames: list[pd.DataFrame]) -> dict[str, dict]:
 
 
 def margins() -> tuple[dict[str, dict], str]:
-    url = MARGIN_FILE_URL
-    if not url:
-        url = find_margin_file_url(_get(MARGIN_PAGE_URL).decode("utf-8", "ignore"), MARGIN_PAGE_URL)
+    url = MARGIN_FILE_URL or _discover_margin_file()
+    log.info("JPX margin file: %s", url)
     content = _get(url)
     if url.lower().endswith(".zip"):
         import zipfile

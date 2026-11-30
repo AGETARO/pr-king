@@ -59,3 +59,11 @@ def test_universe_job_demo(tmp_path, monkeypatch):
     for k in ("tech", "fund", "rsi", "pctb", "per", "pbr", "roe", "roa", "eps", "bps", "dy", "mbuy", "msell", "mratio"):
         assert k in r, k
     assert not any(k.startswith("_") for k in r)
+
+
+def test_find_listing_link():
+    html = """<a href="/english/x.html">English</a>
+      <a class="x" href="/markets/statistics-equities/misc/nlsgeu000006gevo-att/data_j.xls"><img alt="xls">東証上場銘柄一覧</a>
+      <a href="/other.pdf">pdf</a>"""
+    assert jpx.find_listing_file_url(html, "https://www.jpx.co.jp/markets/statistics-equities/misc/01.html") == \
+        "https://www.jpx.co.jp/markets/statistics-equities/misc/nlsgeu000006gevo-att/data_j.xls"
