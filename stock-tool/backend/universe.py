@@ -30,6 +30,7 @@ UNIVERSE_FILE = DATA_DIR / "universe.json"
 FUND_CACHE_FILE = DATA_DIR / "fundamentals_cache.json"
 LISTING_FILE = DATA_DIR / "listings.json"
 FUND_TTL_DAYS = 7
+FUND_VERSION = 2  # 決算の計算方法を変えたら上げる（古いキャッシュは取り直す）
 PRICE_CHUNK = 100
 FUND_WORKERS = 3
 JST = dt.timezone(dt.timedelta(hours=9))
@@ -235,10 +236,10 @@ class UniverseJob:
         # キャッシュが新しい銘柄はすぐ反映
         with self._lock:
             for code, row in self.rows.items():
-                if code in cache:
+                if code in cache and cache[code].get("v") == FUND_VERSION:
                     self._apply_fundamental(row, cache[code]["fin"])
         todo = [c for c in sorted(self.rows, key=_segment_order(self.rows))
-                if cache.get(c, {}).get("fetched_at", "") < limit]
+                if cache.get(c, {}).get("fetched_at", "") < limit or cache[c].get("v") != FUND_VERSION]
         total, done = len(todo), 0
         self._set("決算データを取得中", 0, total)
 
@@ -284,7 +285,7 @@ class UniverseJob:
                 continue
             done += 1
             if err is None:
-                cache[code] = {"fetched_at": _now(), "fin": fin}
+                cache[code] = {"fetched_at": _now(), "fin": fin, "v": FUND_VERSION}
                 with self._lock:
                     self._apply_fundamental(self.rows[code], fin)
             else:

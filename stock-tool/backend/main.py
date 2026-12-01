@@ -16,7 +16,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from .analysis import screener, technical
+from .analysis import fundamental, screener, technical
 from .config import DATA_DIR, FRONTEND_DIR, settings
 from .providers import margin as margin_p
 from .providers import market, news
@@ -141,6 +141,19 @@ def get_news():
 @app.get("/api/margin")
 def get_margins():
     return {"items": screener.margins(list(watchlist))}
+
+
+@app.get("/api/debug/financials/{code}")
+def debug_financials(code: str):
+    """指標の確認用。Yahoo の元データとツールが計算に使った値を返す。"""
+    if settings.is_demo:
+        raise HTTPException(400, "デモモードでは使えません")
+    try:
+        data = market.debug_financials(code)
+    except Exception as e:
+        raise HTTPException(502, str(e))
+    data["metrics"] = fundamental.compute_metrics(data["used_by_tool"], data["yahoo_info"].get("regularMarketPrice"))
+    return data
 
 
 @app.get("/api/stock/{code}")

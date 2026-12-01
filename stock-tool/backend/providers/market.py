@@ -174,6 +174,24 @@ def _fetch_financials(code: str, with_info: bool = True) -> dict:
         ni, rev, op = _row(a_is, "net_income"), _row(a_is, "revenue"), _row(a_is, "operating_income")
         basis = "通期"
 
+    # Yahoo の四半期データは抜けや累計値が混じることがあるため、
+    # Yahoo 自身の直近12か月純利益（netIncomeToCommon）と照合し、大きく違えばそちらを使う
+    ref = info.get("netIncomeToCommon")
+    check = None
+    if ref and ni is not None and not _consistent(ni, ref):
+        check = f"{basis}の純利益 {ni:,.0f} が Yahoo集計値 {ref:,.0f} と大きく異なるため補正"
+        log.warning("%s: %s", code, check)
+        if basis != "通期":
+            a_is = t.income_stmt
+            a_ni = _row(a_is, "net_income")
+            if a_ni is not None and _consistent(a_ni, ref):
+                ni, rev, op, basis = a_ni, _row(a_is, "revenue"), _row(a_is, "operating_income"), "通期"
+        if not _consistent(ni, ref):
+            ni, basis = ref, "Yahoo集計値(直近12か月)"
+            rev = info.get("totalRevenue") or rev
+    elif ni is None and ref:
+        ni, basis = ref, "Yahoo集計値(直近12か月)"
+
     if q_bs is not None and not q_bs.empty:
         bs = q_bs
     else:
@@ -188,10 +206,58 @@ def _fetch_financials(code: str, with_info: bool = True) -> dict:
     shares = _row(bs, "shares")
     if shares and bs is not None and "Ordinary Shares Number" not in bs.index:
         shares -= _row(bs, "treasury") or 0
-    shares = shares or info.get("sharesOutstanding")
+    # 株式分割の後は、直近決算の株数が分割前のまま残っている。
+    # Yahoo の現在の発行済株式数と1.5倍以上ずれていれば分割とみなし、現在の株数を使う
+    cur = info.get("sharesOutstanding")
+    if cur and shares and not (1 / 1.5 <= cur / shares <= 1.5):
+        msg = f"株数 {shares:,.0f} → {cur:,.0f}（株式分割を反映）"
+        log.info("%s: %s", code, msg)
+        check = f"{check} / {msg}" if check else msg
+        shares = cur
+    shares = shares or cur
     return {"period_end": period_end, "basis": basis, "net_income": ni, "revenue": rev,
             "operating_income": op, "equity": equity, "equity_prev": equity_prev,
             "total_assets": assets, "total_assets_prev": assets_prev, "shares": shares,
             "dividend_per_share": info.get("dividendRate") or info.get("trailingAnnualDividendRate"),
             "sector": info.get("sector"), "name_en": info.get("longName") or info.get("shortName"),
-            "source": "yahoo"}
+            "check": check, "source": "yahoo"}
+
+
+def _consistent(a: float, b: float) -> bool:
+    """符号が同じで、比が 0.5〜2 倍の範囲なら整合とみなす。"""
+    if a == 0 or b == 0:
+        return a == b
+    return (a > 0) == (b > 0) and 0.5 <= a / b <= 2
+
+
+def debug_financials(code: str) -> dict:
+    """指標がおかしいときの確認用：Yahoo から取得した元データをそのまま返す。"""
+    t = _yf().Ticker(symbol(code))
+
+    def table(df, keys):
+        if df is None or df.empty:
+            return {}
+        out = {}
+        for k in keys:
+            for name in _ROW_ALIASES[k]:
+                if name in df.index:
+                    out[f"{k} ({name})"] = {str(c.date()): (None if pd.isna(v) else float(v))
+                                            for c, v in df.loc[name].items()}
+        return out
+
+    info = {}
+    try:
+        info = t.info or {}
+    except Exception as e:
+        info = {"error": str(e)}
+    keys = ("financialCurrency", "currency", "trailingEps", "forwardEps", "netIncomeToCommon",
+            "sharesOutstanding", "bookValue", "trailingPE", "priceToBook", "returnOnEquity",
+            "returnOnAssets", "dividendRate", "totalRevenue", "regularMarketPrice")
+    return {
+        "code": code,
+        "quarterly_income": table(t.quarterly_income_stmt, ("net_income", "revenue", "operating_income")),
+        "annual_income": table(t.income_stmt, ("net_income", "revenue")),
+        "quarterly_balance": table(t.quarterly_balance_sheet, ("equity", "total_assets", "shares", "treasury")),
+        "yahoo_info": {k: info.get(k) for k in keys},
+        "used_by_tool": _fetch_financials(code),
+    }
