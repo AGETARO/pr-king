@@ -1,4 +1,4 @@
-from series import cover, outro, cards, steps, blist, callout, chat
+from series import cover, outro, cards, steps, blist, callout, chat, ENDSCREEN
 
 EP = dict(no=2, title="Claudeを使いはじめよう", short="使いはじめよう", scenes=[
     dict(label="はじめに", html=cover(2, "Claudeを<br>使いはじめよう",
@@ -135,6 +135,11 @@ EP = dict(no=2, title="Claudeを使いはじめよう", short="使いはじめ�
         (3, "画面は、入力欄、添付、新しいチャット、履歴の4つを覚えておきましょう。"),
         (4, "そして、個人情報や秘密は入れずに、最後は自分で確認すること。"),
         (5, "次回、第3回は、無料版と有料版のちがいです。お金をかけるべきか、迷っている方は必見ですよ。"),
-        (5, "今日も見てくれて、ありがとうございました。またね。"),
+        (5, "今日も見てくれて、ありがとうございました。"),
+    ]),
+    dict(label="またね！", endscreen=True, hold=4.0, html=ENDSCREEN, lines=[
+        (0, "このチャンネルでは、AIの使いかたを、やさしく紹介しています。"),
+        (0, "役に立ったら、チャンネル登録と、高評価をしてもらえるとうれしいです。"),
+        (0, "次の動画も、続けて見てくださいね。またね！"),
     ]),
 ])

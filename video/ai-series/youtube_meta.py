@@ -45,7 +45,7 @@ def main():
     for k, ep in enumerate(eps):
         no = ep["no"]
         title = f"【第{no}回】{ep['title']}｜{series.SERIES}（初心者・研修向け）"
-        prev_l = f"◀ 前回：第{no - 1}回 {eps[k - 1]['title']}" if k else ""
+        prev_l = f"◀ 前回：第{no - 1}回 {eps[k - 1]['title']}（ここに第{no - 1}回のURL）" if k else ""
         next_l = f"▶ 次回：第{no + 1}回 {eps[k + 1]['title']}" if k < 9 else "▶ 全10回、おつかれさまでした！"
         ch = "\n".join(f"{ts(st)} {lb}" for st, lb in chapters(ep, work))
         desc = f"""{ep['title']}

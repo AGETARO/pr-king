@@ -17,12 +17,16 @@ INK = (36, 54, 90, 255)
 SKY = (220, 238, 250, 255)
 SUN = (255, 199, 56, 255)
 
-# episode, scene index, file name, hook title (2 lines), spoken hook, spoken outro, scene lines to skip
+# episode, scene index, file name, hook title (2 lines), spoken hook, spoken outro, scene lines to skip[, speed]
 SHORTS = [
     (1, 7, "short_第01回_AIの苦手なこと", ("AIを使う前に", "知っておきたい4つ"),
      "AIを使う前に、これだけは知っておいてください。", "くわしくは、本編の第1回で解説しています。", (0,)),
     (1, 6, "short_第01回_Claudeをおすすめする理由", ("どのAIを", "使えばいい？"),
      "どの生成AIを使えばいいか、迷っていませんか？", "くわしくは、本編の第1回で解説しています。", (5,)),
+    (2, 6, "short_第02回_AIに入れてはいけない情報", ("AIに入れちゃ", "ダメな情報"),
+     "AIに入れちゃダメな情報、知っていますか？", "くわしくは、本編の第2回で！", (0,), 1.1),
+    (2, 8, "short_第02回_スマホでAIを便利に使う", ("スマホでAIが", "もっと便利に"),
+     "スマホでAIを使うなら、この3つを試して！", "くわしくは、本編の第2回で！", (0,), 1.12),
 ]
 
 
@@ -89,8 +93,17 @@ def read_wav(p):
         return np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
 
 
+def tempo(a, speed):
+    """Speed speech up without changing its pitch (ffmpeg atempo)."""
+    pcm = (np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes()
+    out = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                          "-af", f"atempo={speed}", "-f", "s16le", "-"], input=pcm, capture_output=True, check=True).stdout
+    return np.frombuffer(out, dtype=np.int16).astype(np.float32) / 32768
+
+
 def make_short(cfg, work, cards, engine, out_dir):
-    ep_no, si, name, title, hook, outro, skip = cfg
+    ep_no, si, name, title, hook, outro, skip = cfg[:7]
+    speed = cfg[7] if len(cfg) > 7 else 1.0
     ep = importlib.import_module(f"episodes.ep{ep_no:02d}").EP
     sc = ep["scenes"][si]
     wd = f"{work}/ep{ep_no:02d}"
@@ -104,6 +117,8 @@ def make_short(cfg, work, cards, engine, out_dir):
         seq.append((read_wav(f"{wd}/tts/{si:02d}_{j:02d}.wav"), ln[1], ln[0]))
     seq.append((build.tts(outro, f"{work}/shorts/{name}_outro.wav", engine), outro, sc["lines"][-1][0]))
     audio, events, t = [np.zeros(int(SR * 0.3), np.float32)], [], 0.3
+    if speed != 1.0:
+        seq = [(tempo(a, speed), sub, step) for a, sub, step in seq]
     for k, (a, sub, step) in enumerate(seq):
         events.append((t, step, sub))
         audio.append(a); t += len(a) / SR
@@ -167,6 +182,7 @@ def main():
     ap.add_argument("--photo", required=True)
     ap.add_argument("--engine", default="http://localhost:50021")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--ep", type=lambda v: [int(x) for x in v.split(",")], default=None)
     a = ap.parse_args()
     out = a.out or a.work
     os.makedirs(out, exist_ok=True)
@@ -174,6 +190,8 @@ def main():
     big = [build.photo_card(f, series.FACE) for f in frames]
     cards = [c.resize((int(c.width * 0.75), int(c.height * 0.75)), Image.LANCZOS) for c in big]
     for cfg in SHORTS:
+        if a.ep and cfg[0] not in a.ep:
+            continue
         make_short(cfg, a.work, cards, a.engine, out)
 
 
