@@ -19,7 +19,9 @@ export default function ArticleEyecatch({ title, category, cluster, imageUrl }) 
       </div>
       <figcaption className="gizmodo-eyecatch-caption">
         <span className="caption-text">{title}</span>
-        <span className="caption-credit">Photo: Unsplash（イメージ画像）</span>
+        <span className="caption-credit">
+          {finalImage.includes('unsplash.com') ? 'Photo: Unsplash（イメージ画像）' : 'イメージ画像（オリジナル制作）'}
+        </span>
       </figcaption>
     </figure>
   );

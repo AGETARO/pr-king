@@ -7,8 +7,8 @@ category: クレジットカード
 cluster: クレジットカードの基礎知識
 keyword: クレジットカード 選び方
 article_type: howto
-eyecatch: https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=1200&q=80
-image: https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=1200&q=80
+eyecatch: /images/eyecatch/how-to-choose-credit-card.jpg
+image: /images/eyecatch/how-to-choose-credit-card.jpg
 related:
   - free-annual-fee-credit-card-comparison
   - credit-card-point-rate-calculation

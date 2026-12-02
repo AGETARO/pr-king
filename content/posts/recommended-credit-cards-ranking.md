@@ -7,8 +7,8 @@ category: クレジットカード
 cluster: クレジットカード比較・おすすめ
 keyword: クレジットカード おすすめ 比較 高還元
 article_type: ranking
-eyecatch: https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=1200&q=80
-image: https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=1200&q=80
+eyecatch: /images/eyecatch/recommended-credit-cards-ranking.jpg
+image: /images/eyecatch/recommended-credit-cards-ranking.jpg
 related:
   - credit-card-student-guide
   - inflation-survival-saving-tips

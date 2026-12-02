@@ -7,8 +7,8 @@ category: クレジットカード
 cluster: 学生向けクレジットカード総合・選び方
 keyword: クレジットカード 学生
 article_type: pillar
-eyecatch: https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1200&q=80
-image: https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1200&q=80
+eyecatch: /images/eyecatch/credit-card-student-guide.jpg
+image: /images/eyecatch/credit-card-student-guide.jpg
 related:
   - how-to-choose-credit-card
   - credit-card-security-guide

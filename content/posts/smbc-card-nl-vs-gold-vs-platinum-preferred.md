@@ -7,8 +7,8 @@ category: クレジットカード
 cluster: 三井住友カード比較
 keyword: 三井住友カード NL プラチナプリファード ゴールド 比較 損益分岐点
 article_type: review
-eyecatch: https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1200&q=80
-image: https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1200&q=80
+eyecatch: /images/eyecatch/smbc-card-nl-vs-gold-vs-platinum-preferred.jpg
+image: /images/eyecatch/smbc-card-nl-vs-gold-vs-platinum-preferred.jpg
 related:
   - recommended-credit-cards-ranking
   - credit-card-student-guide

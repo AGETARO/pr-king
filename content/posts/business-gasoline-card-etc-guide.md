@@ -10,6 +10,8 @@ article_type: guide
 affiliate_ids:
   - etc-gas-card
 updated: '2026-11-24'
+eyecatch: /images/eyecatch/business-gasoline-card-etc-guide.jpg
+image: /images/eyecatch/business-gasoline-card-etc-guide.jpg
 ---
 
 「会社を作ったばかりで、法人カードの審査に通るか不安」

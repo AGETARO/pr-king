@@ -7,8 +7,8 @@ category: クレジットカード
 cluster: クレジットカードの基礎知識
 keyword: 住宅ローン クレジットカード 審査 対策 信用情報 リボ キャッシング枠 固定資産税
 article_type: howto
-eyecatch: https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1200&q=80
-image: https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1200&q=80
+eyecatch: /images/eyecatch/mortgage-credit-card-guide.jpg
+image: /images/eyecatch/mortgage-credit-card-guide.jpg
 related:
   - how-to-choose-credit-card
   - credit-card-point-rate-calculation

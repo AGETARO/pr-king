@@ -7,8 +7,8 @@ category: 家計管理
 cluster: 独身女性のお金
 keyword: クレジットカード 使いすぎ 防ぐ 家計管理 独身女性
 article_type: howto
-eyecatch: https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1200&q=80
-image: https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1200&q=80
+eyecatch: /images/eyecatch/single-woman-credit-card-budget-management.jpg
+image: /images/eyecatch/single-woman-credit-card-budget-management.jpg
 related:
   - how-to-choose-credit-card
   - credit-card-point-rate-calculation

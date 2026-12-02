@@ -7,8 +7,8 @@ category: クレジットカード
 cluster: 独身女性のお金
 keyword: 女性 クレジットカード 活用 リスキリング 学び直し 教育訓練給付金
 article_type: howto
-eyecatch: https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80
-image: https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80
+eyecatch: /images/eyecatch/women-credit-card-reskilling-guide.jpg
+image: /images/eyecatch/women-credit-card-reskilling-guide.jpg
 related:
   - single-woman-credit-card-budget-management
   - jcb-card-w-vs-smbc-card-nl

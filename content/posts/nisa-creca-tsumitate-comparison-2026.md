@@ -7,8 +7,8 @@ category: 資産運用
 cluster: 新NISA・クレカ積立
 keyword: 新NISA クレカ積立 比較 SBI証券 楽天証券 マネックス証券 還元率 おすすめ
 article_type: comparison
-eyecatch: https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80
-image: https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80
+eyecatch: /images/eyecatch/nisa-creca-tsumitate-comparison-2026.jpg
+image: /images/eyecatch/nisa-creca-tsumitate-comparison-2026.jpg
 related:
   - smbc-card-nl-vs-gold-vs-platinum-preferred
   - junior-nisa-kids-investment-guide

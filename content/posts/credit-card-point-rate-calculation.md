@@ -7,8 +7,8 @@ category: クレジットカード
 cluster: クレジットカードの基礎知識
 keyword: ポイント還元率 計算方法 クレジットカード
 article_type: howto
-eyecatch: https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1200&q=80
-image: https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1200&q=80
+eyecatch: /images/eyecatch/credit-card-point-rate-calculation.jpg
+image: /images/eyecatch/credit-card-point-rate-calculation.jpg
 related:
   - how-to-choose-credit-card
   - free-annual-fee-credit-card-comparison

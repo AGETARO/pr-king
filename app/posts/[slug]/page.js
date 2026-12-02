@@ -2,6 +2,9 @@
 import { getAllPostSlugs, getPostWithHtml, getRelatedPosts, getHubs, getPickupPosts } from '../../../lib/posts';
 import { getHubBySlug, hubPath } from '../../../lib/hubs';
 import { SITE_NAME, SITE_URL } from '../../../lib/site';
+
+// 相対パスの画像（/images/...）を、構造化データ用に絶対URLへ
+const absUrl = (u) => (u && u.startsWith('/') ? `${SITE_URL.replace(/\/$/, '')}${u}` : u);
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ShareButtons from '../../../components/ShareButtons';
@@ -28,7 +31,7 @@ export async function generateMetadata({ params }) {
         type: 'article',
         publishedTime: `${post.published}T00:00:00+09:00`,
         modifiedTime: `${post.updated}T00:00:00+09:00`,
-        images: [{ url: post.eyecatch || post.image }],
+        images: [{ url: post.eyecatch || post.image, width: 1600, height: 900 }],
       },
       alternates: {
         canonical: `/posts/${params.slug}/`,
@@ -67,7 +70,7 @@ export default async function PostPage({ params }) {
       '@type': 'Article',
       headline: post.title,
       description: post.description,
-      image: post.eyecatch || post.image,
+      image: absUrl(post.eyecatch || post.image),
       datePublished: `${post.published}T00:00:00+09:00`,
       dateModified: `${post.updated}T00:00:00+09:00`,
       mainEntityOfPage: { '@type': 'WebPage', '@id': url },

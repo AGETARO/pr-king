@@ -7,8 +7,8 @@ category: クレジットカード
 cluster: クレジットカード比較・おすすめ
 keyword: 年会費無料 クレジットカード 比較
 article_type: comparison
-eyecatch: https://images.unsplash.com/photo-1556742111-a301076d9d18?auto=format&fit=crop&w=1200&q=80
-image: https://images.unsplash.com/photo-1556742111-a301076d9d18?auto=format&fit=crop&w=1200&q=80
+eyecatch: /images/eyecatch/free-annual-fee-credit-card-comparison.jpg
+image: /images/eyecatch/free-annual-fee-credit-card-comparison.jpg
 related:
   - jcb-card-w-vs-smbc-card-nl
   - recommended-credit-cards-ranking

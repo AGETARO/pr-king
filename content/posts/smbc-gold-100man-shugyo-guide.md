@@ -7,8 +7,8 @@ category: クレジットカード
 cluster: 三井住友カード攻略
 keyword: 三井住友カード ゴールド NL 100万円修行 対象外 おすすめルート 達成方法
 article_type: howto
-eyecatch: https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1200&q=80
-image: https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1200&q=80
+eyecatch: /images/eyecatch/smbc-gold-100man-shugyo-guide.jpg
+image: /images/eyecatch/smbc-gold-100man-shugyo-guide.jpg
 related:
   - smbc-card-nl-vs-gold-vs-platinum-preferred
   - recommended-credit-cards-ranking

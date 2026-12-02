@@ -7,8 +7,8 @@ category: クレジットカード
 cluster: クレジットカードの基礎知識
 keyword: クレジットカード 安全対策 不正利用 フィッシング
 article_type: howto
-eyecatch: https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80
-image: https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80
+eyecatch: /images/eyecatch/credit-card-security-guide.jpg
+image: /images/eyecatch/credit-card-security-guide.jpg
 related:
   - personal-ict-security-guide
   - how-to-choose-credit-card
