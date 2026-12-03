@@ -12,6 +12,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import series  # noqa: E402
+import talking_photo  # noqa: E402
 
 W, H, FPS, SR = 1920, 1080, 30, 48000
 VV_STYLE = 3  # ずんだもん ノーマル
@@ -142,7 +143,7 @@ def subtitle_img(text, font):
 
 
 # ---------------------------------------------------------------- episode
-def build_episode(ep, work, cards, engine, preview=None):
+def build_episode(ep, work, avatar, engine, preview=None):
     no = ep["no"]
     wd = f"{work}/ep{no:02d}"
     os.makedirs(f"{wd}/slides", exist_ok=True)
@@ -194,11 +195,12 @@ def build_episode(ep, work, cards, engine, preview=None):
     sm = np.zeros(nfr)
     for k in range(nfr):
         sm[k] = max(env[k], sm[k - 1] * 0.65) if k else env[k]
-    levels = len(cards)
+    levels = len(avatar.mouths)
     target = np.clip(np.round(np.clip((sm - 0.12) / 0.88, 0, 1) * (levels - 1)), 0, levels - 1).astype(int)
     mouth = np.zeros(nfr, int)  # move at most 3 steps per frame so the jaw never snaps
     for k in range(1, nfr):
         mouth[k] = mouth[k - 1] + int(np.clip(target[k] - mouth[k - 1], -3, 3))
+    nod, tilt, lift, sway = talking_photo.plan_gestures(srt, total, FPS, seed=no)
 
     font = ImageFont.truetype(FONT, 40)
     slides, subs, bases = {}, {}, {}
@@ -234,7 +236,7 @@ def build_episode(ep, work, cards, engine, preview=None):
         a = (tf - t_change) / XFADE
         frame = Image.blend(base(prev_key), frame, 0.5 - 0.5 * math.cos(math.pi * a)) if prev_key and a < 1 else frame.copy()
         dy = round(2 * math.sin(2 * math.pi * tf / 4.5))
-        frame.alpha_composite(cards[mouth[f]], (CARD_BOX[0], CARD_BOX[1] + dy))
+        frame.alpha_composite(avatar.frame(mouth[f], nod[f], tilt[f], lift[f], sway[f]), (CARD_BOX[0], CARD_BOX[1] + dy))
         enc.stdin.write(frame.convert("RGB").tobytes())
     enc.stdin.close(); enc.wait()
     final = f"{work}/第{no:02d}回_{ep['short']}.mp4"
@@ -254,11 +256,10 @@ def main():
     ap.add_argument("--preview", type=int)
     a = ap.parse_args()
     os.makedirs(a.work, exist_ok=True)
-    import talking_photo
-    cards = [photo_card(im, series.FACE) for im in talking_photo.make_frames(a.photo, series.MOUTH, 8)]
+    avatar = talking_photo.Avatar(a.photo, series.MOUTH, series.GESTURE, lambda im: photo_card(im, series.FACE))
     for n in [int(x) for x in a.ep.split(",")]:
         ep = importlib.import_module(f"episodes.ep{n:02d}").EP
-        build_episode(ep, a.work, cards, a.engine, a.preview)
+        build_episode(ep, a.work, avatar, a.engine, a.preview)
 
 
 if __name__ == "__main__":

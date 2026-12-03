@@ -25,6 +25,10 @@ SHORTS = [
      "どの生成AIを使えばいいか、迷っていませんか？", "くわしくは、本編の第1回で解説しています。", (5,)),
     (2, 6, "short_第02回_AIに入れてはいけない情報", ("AIに入れちゃ", "ダメな情報"),
      "AIに入れちゃダメな情報、知っていますか？", "くわしくは、本編の第2回で！", (0,), 1.1),
+    (3, 2, "short_第03回_無料版でできること", ("AIは無料で", "どこまで使える？"),
+     "AIって、無料でどこまで使えるの？", "くわしくは、本編の第3回で！", (5,)),
+    (3, 8, "short_第03回_無料版を上手に使うコツ", ("無料版AIを", "上手に使うコツ"),
+     "無料版のAIを、上手に使う4つのコツです。", "くわしくは、本編の第3回で！", (0,)),
     (2, 8, "short_第02回_スマホでAIを便利に使う", ("スマホでAIが", "もっと便利に"),
      "スマホでAIを使うなら、この3つを試して！", "くわしくは、本編の第2回で！", (0,), 1.12),
 ]
@@ -101,7 +105,7 @@ def tempo(a, speed):
     return np.frombuffer(out, dtype=np.int16).astype(np.float32) / 32768
 
 
-def make_short(cfg, work, cards, engine, out_dir):
+def make_short(cfg, work, avatar, engine, out_dir):
     ep_no, si, name, title, hook, outro, skip = cfg[:7]
     speed = cfg[7] if len(cfg) > 7 else 1.0
     ep = importlib.import_module(f"episodes.ep{ep_no:02d}").EP
@@ -119,8 +123,10 @@ def make_short(cfg, work, cards, engine, out_dir):
     audio, events, t = [np.zeros(int(SR * 0.3), np.float32)], [], 0.3
     if speed != 1.0:
         seq = [(tempo(a, speed), sub, step) for a, sub, step in seq]
+    spans = []
     for k, (a, sub, step) in enumerate(seq):
         events.append((t, step, sub))
+        spans.append((t, t + len(a) / SR, sub))
         audio.append(a); t += len(a) / SR
         g = 0.45 if k < len(seq) - 1 else 1.0
         audio.append(np.zeros(int(SR * g), np.float32)); t += g
@@ -138,10 +144,12 @@ def make_short(cfg, work, cards, engine, out_dir):
     env = np.clip(rms / ref, 0, 1); sm = np.zeros(nfr)
     for k in range(nfr):
         sm[k] = max(env[k], sm[k - 1] * 0.65) if k else env[k]
-    target = np.clip(np.round(np.clip((sm - 0.12) / 0.88, 0, 1) * (len(cards) - 1)), 0, len(cards) - 1).astype(int)
+    levels = len(avatar.mouths)
+    target = np.clip(np.round(np.clip((sm - 0.12) / 0.88, 0, 1) * (levels - 1)), 0, levels - 1).astype(int)
     mouth = np.zeros(nfr, int)
     for k in range(1, nfr):
         mouth[k] = mouth[k - 1] + int(np.clip(target[k] - mouth[k - 1], -3, 3))
+    nod, tilt, lift, sway = talking_photo.plan_gestures(spans, total, FPS, seed=ep_no * 10 + si)
 
     bg = background(title, ep_no, ep["title"])
     panels = {}
@@ -162,7 +170,7 @@ def make_short(cfg, work, cards, engine, out_dir):
             subs[sub] = subtitle(sub)
         frame = bg.copy()
         frame.alpha_composite(panels[step], (50, 470))
-        card = cards[mouth[fr]]
+        card = avatar.frame(mouth[fr], nod[fr], tilt[fr], lift[fr], sway[fr])
         dy = round(2 * math.sin(2 * math.pi * tf / 4.5))
         frame.alpha_composite(card, (W // 2 - card.width // 2, 1040 + dy))
         frame.alpha_composite(subs[sub])
@@ -186,13 +194,14 @@ def main():
     a = ap.parse_args()
     out = a.out or a.work
     os.makedirs(out, exist_ok=True)
-    frames = talking_photo.make_frames(a.photo, series.MOUTH, 8)
-    big = [build.photo_card(f, series.FACE) for f in frames]
-    cards = [c.resize((int(c.width * 0.75), int(c.height * 0.75)), Image.LANCZOS) for c in big]
+    def small_card(im):
+        c = build.photo_card(im, series.FACE)
+        return c.resize((int(c.width * 0.75), int(c.height * 0.75)), Image.LANCZOS)
+    avatar = talking_photo.Avatar(a.photo, series.MOUTH, series.GESTURE, small_card)
     for cfg in SHORTS:
         if a.ep and cfg[0] not in a.ep:
             continue
-        make_short(cfg, a.work, cards, a.engine, out)
+        make_short(cfg, a.work, avatar, a.engine, out)
 
 
 if __name__ == "__main__":

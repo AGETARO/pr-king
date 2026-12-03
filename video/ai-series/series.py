@@ -29,6 +29,7 @@ READINGS = [
     ("Mac", "マック"),
     ("Pro", "プロ"),
     ("Max", "マックス"),
+    ("Ultra", "ウルトラ"),
     ("PDF", "ピーディーエフ"),
     ("SNS", "エスエヌエス"),
     ("POP", "ポップ"),
@@ -155,3 +156,11 @@ ENDSCREEN = """<div class="endscreen">
 <div class="es-video">次の動画</div>
 <div class="es-sub">チャンネル<br>登録</div>
 </div>"""
+
+# Head / paw positions in the navigator photo (photo pixels) for nods, head tilts and paw gestures.
+GESTURE = dict(
+    head_full=245, head_none=300,     # head moves fully above y=245, not at all below y=300
+    pivot=(258, 300),                 # neck point for head tilts
+    nod_px=9.0, tilt_deg=6.0,
+    paw=dict(cx=182, cy=330, rx=64, ry=46, lift_px=22.0, sway_px=9.0),  # viewer-left front paw
+)
