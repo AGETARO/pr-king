@@ -1,0 +1,117 @@
+// scripts/eyecatch/specs.cjs - 記事ごとのアイキャッチの中身（配色テーマ・ラベル・見出し・補足・イラスト）。
+const P = require('./parts.cjs');
+
+// Background themes (agency-style gradients, consistent per category)
+const THEMES = {
+  credit: { bg: ['#1d2b6b', '#0b1230'], glow: '#4f6cff', accent: '#d7ff3a' },
+  smbc: { bg: ['#0f5c45', '#062a20'], glow: '#2fd39a', accent: '#d7ff3a' },
+  nisa: { bg: ['#3a1f8f', '#120a3a'], glow: '#8b6cf0', accent: '#ffd34d' },
+  saving: { bg: ['#d9572b', '#7a1f12'], glow: '#ffb259', accent: '#fff3c4' },
+  furusato: { bg: ['#b3283a', '#4a0c18'], glow: '#ff7a6a', accent: '#ffd34d' },
+  security: { bg: ['#0f3a4a', '#061820'], glow: '#3dd9c5', accent: '#3dd9c5' },
+  business: { bg: ['#2b2f36', '#0d0f12'], glow: '#ffb259', accent: '#ffb259' },
+  women: { bg: ['#b8466e', '#4d1430'], glow: '#ff9ec0', accent: '#ffe066' },
+  brand: { bg: ['#16181d', '#000000'], glow: '#d7ff3a', accent: '#d7ff3a' },
+};
+
+// Each spec: theme, label (lime pill), headline lines, sub line, scene (SVG in a 740x900 area)
+const SPECS = {
+  'amazon-prime-sale-best-buys': {
+    theme: 'saving', label: 'SALE GUIDE', lines: ['大型セールの前に', '準備しておくこと'], sub: '買う前のチェックと狙い目の選び方',
+    scene: () => P.cart({ x: 150, y: 330, s: 1.15 }) + P.parcel({ x: 260, y: 300, s: 0.9 }) + P.parcel({ x: 380, y: 230, s: 0.75, color: '#c98b52' }) + P.tag({ x: 80, y: 170, s: 1.1, text: 'SALE' }) + P.card({ x: 360, y: 560, w: 330, rot: -8, skin: 'navy', label: 'CARD' }) + P.sparkle({ x: 620, y: 200, s: 1.2, color: '#fff3c4' }),
+  },
+  'business-gasoline-card-etc-guide': {
+    theme: 'business', label: 'FOR BUSINESS', lines: ['ガソリン代とETCを', '1枚で管理'], sub: '新設法人・個人事業主のための経費管理',
+    scene: () => P.gasPump({ x: 120, y: 230, s: 1.15 }) + P.receipt({ x: 440, y: 180, s: 1, rot: 8 }) + P.card({ x: 300, y: 560, w: 360, rot: -10, skin: 'orange', label: 'BUSINESS', sub: 'ETC' }) + P.sparkle({ x: 640, y: 150, color: '#ffb259' }),
+  },
+  'credit-card-point-rate-calculation': {
+    theme: 'credit', label: 'POINT RATE', lines: ['ポイント還元率は', 'こう計算する'], sub: '「200円で1ポイント」は何％？',
+    scene: () => P.calculator({ x: 120, y: 200, s: 1.25 }) + P.card({ x: 330, y: 500, w: 380, rot: -9, skin: 'teal', label: 'POINT' }) + P.percentBadge({ x: 560, y: 260, r: 90 }) + P.coin({ x: 620, y: 470, r: 50 }),
+  },
+  'credit-card-security-guide': {
+    theme: 'security', label: 'SECURITY', lines: ['カードの不正利用を', '防ぐ7つの習慣'], sub: 'もし被害に遭ったときの対処法まで',
+    scene: () => P.card({ x: 70, y: 420, w: 430, rot: -12, skin: 'navy', label: 'SECURE' }) + P.shield({ x: 330, y: 170, s: 1.25 }) + P.lock({ x: 90, y: 150, s: 0.8 }) + P.sparkle({ x: 650, y: 560, color: '#3dd9c5' }),
+  },
+  'credit-card-student-guide': {
+    theme: 'credit', label: 'FOR STUDENTS', lines: ['学生のはじめての', 'クレジットカード'], sub: '審査・国際ブランド・選び方を比較',
+    scene: () => P.gradCap({ x: 300, y: 130, s: 1.1 }) + P.phone({ x: 110, y: 320, s: 1.05, screen: P.screenBars('#5b7cfa'), rot: -6 }) + P.card({ x: 330, y: 470, w: 380, rot: 8, skin: 'violet', label: 'STUDENT' }) + P.sparkle({ x: 640, y: 120 }),
+  },
+  'free-annual-fee-credit-card-comparison': {
+    theme: 'credit', label: 'COMPARISON', lines: ['年会費無料カード', '3枚の違い'], sub: '還元率・特典・向いている人を比較',
+    scene: () => P.card({ x: 90, y: 200, w: 400, rot: -16, skin: 'green', label: 'CARD A' }) + P.card({ x: 190, y: 330, w: 400, rot: -4, skin: 'black', label: 'CARD B' }) + P.card({ x: 290, y: 470, w: 400, rot: 8, skin: 'red', label: 'CARD C' }) + P.pill({ x: 590, y: 200, text: '年会費 ¥0', bg: '#d7ff3a', fs: 40 }),
+  },
+  'furusato-nozei-credit-card-year-end': {
+    theme: 'furusato', label: 'FURUSATO NOZEI', lines: ['ふるさと納税は', 'クレカ払いが得'], sub: '年末の駆け込み前に確認したいこと',
+    scene: () => P.gift({ x: 110, y: 330, s: 1.1, color: '#ff6b5a' }) + P.calendar({ x: 470, y: 150, s: 1.05 }) + P.card({ x: 330, y: 560, w: 370, rot: -10, skin: 'gold', label: 'GOLD' }) + P.coin({ x: 120, y: 260, r: 48 }) + P.sparkle({ x: 420, y: 140, color: '#ffd34d' }),
+  },
+  'how-to-become-white-hat-hacker-for-kids': {
+    theme: 'security', label: 'IT EDUCATION', lines: ['ホワイトハッカーを', '目指す子の育て方'], sub: '論理的思考・ITの学び方・情報モラル',
+    scene: () => P.laptop({ x: 190, y: 340, s: 1.08 }) + P.shield({ x: 400, y: 110, s: 0.8, color: '#d7ff3a' }) + P.sparkle({ x: 160, y: 230, color: '#3dd9c5', s: 1.2 }) + P.sparkle({ x: 640, y: 680, color: '#ff7ab6' }),
+  },
+  'how-to-choose-credit-card': {
+    theme: 'credit', label: 'BASICS', lines: ['失敗しない', 'カードの選び方'], sub: 'はじめてでも迷わない7つのチェック',
+    scene: () => P.checklist({ x: 330, y: 140, s: 1.2, rows: 5 }) + P.card({ x: 70, y: 470, w: 420, rot: -10, skin: 'navy', label: 'MY CARD' }) + P.sparkle({ x: 150, y: 250, s: 1.2 }),
+  },
+  'inflation-survival-saving-tips': {
+    theme: 'saving', label: 'SAVING', lines: ['物価高に負けない', '家計の整え方'], sub: '固定費から見直す、続く節約術',
+    scene: () => P.piggy({ x: 150, y: 330, s: 1.15 }) + P.coin({ x: 360, y: 220, r: 56 }) + P.coin({ x: 470, y: 160, r: 44 }) + P.coinStack({ x: 600, y: 740, n: 5, r: 60 }) + P.sparkle({ x: 160, y: 220, color: '#fff3c4' }),
+  },
+  'jcb-card-w-vs-smbc-card-nl': {
+    theme: 'credit', label: 'COMPARISON', lines: ['JCB CARD W と', '三井住友カード(NL)'], sub: 'どっちがお得？ お店別に比較',
+    scene: () => P.card({ x: 60, y: 210, w: 400, rot: -12, skin: 'navy', label: 'CARD W' }) + P.card({ x: 290, y: 470, w: 400, rot: 8, skin: 'green', label: 'CARD NL' }) + P.vsBadge({ x: 610, y: 330 }),
+  },
+  'junior-nisa-kids-investment-guide': {
+    theme: 'nisa', label: 'EDUCATION FUND', lines: ['子どもの大学資金を', 'NISAでつくる'], sub: '学資保険との違いと始め方',
+    scene: () => P.chart({ x: 220, y: 330, w: 460, h: 330 }) + P.gradCap({ x: 70, y: 160, s: 0.95, color: '#1a1240' }) + P.coinStack({ x: 160, y: 760, n: 4, r: 62 }) + P.sparkle({ x: 620, y: 220, color: '#ffd34d' }),
+  },
+  'new-nisa-guide-for-single-women': {
+    theme: 'women', label: 'NEW NISA', lines: ['はじめての', '新NISA'], sub: '貯金だけで不安な人のための基本',
+    scene: () => P.chart({ x: 160, y: 300, w: 480, h: 340, color: '#ffe066' }) + P.plant({ x: 140, y: 720, s: 1.3 }) + P.coin({ x: 560, y: 230, r: 58 }) + P.sparkle({ x: 260, y: 220, color: '#ffe066' }),
+  },
+  'nisa-creca-tsumitate-comparison-2026': {
+    theme: 'nisa', label: 'CARD × NISA', lines: ['新NISAのクレカ積立', '還元率を比較'], sub: '証券会社とカードの組み合わせ',
+    scene: () => P.chart({ x: 250, y: 170, w: 440, h: 320 }) + P.card({ x: 70, y: 470, w: 420, rot: -10, skin: 'violet', label: 'INVEST' }) + P.coin({ x: 600, y: 600, r: 56 }) + P.coin({ x: 520, y: 690, r: 42 }),
+  },
+  'personal-ict-security-guide': {
+    theme: 'security', label: 'CYBER SECURITY', lines: ['家族で始める', 'セキュリティ対策'], sub: '子どもから50代まで、今日からできる基本',
+    scene: () => P.phone({ x: 130, y: 230, s: 1.15, screen: P.screenLock(), rot: -8 }) + P.shield({ x: 380, y: 300, s: 1.05 }) + P.sparkle({ x: 620, y: 200, color: '#3dd9c5', s: 1.2 }),
+  },
+  'recommended-credit-cards-ranking': {
+    theme: 'credit', label: 'RECOMMEND', lines: ['おすすめカード', '4枚を比較'], sub: '還元率・年会費・特典で選ぶ',
+    scene: () => P.card({ x: 60, y: 160, w: 360, rot: -14, skin: 'green', label: 'CARD 1' }) + P.card({ x: 150, y: 290, w: 360, rot: -6, skin: 'navy', label: 'CARD 2' }) + P.card({ x: 240, y: 420, w: 360, rot: 2, skin: 'red', label: 'CARD 3' }) + P.card({ x: 330, y: 550, w: 360, rot: 10, skin: 'gold', label: 'CARD 4' }) + P.medal({ x: 600, y: 260, n: '4' }),
+  },
+  'single-food-cost-20000-saving-tips': {
+    theme: 'saving', label: 'FOOD BUDGET', lines: ['一人暮らしの食費を', '月2万円に'], sub: '無理なく続く買い出しルール',
+    scene: () => P.bag({ x: 140, y: 260, s: 1.2 }) + P.pill({ x: 520, y: 200, text: '¥20,000', bg: '#fff3c4', fs: 46 }) + P.card({ x: 360, y: 560, w: 340, rot: -10, skin: 'teal', label: 'CARD' }),
+  },
+  'single-woman-credit-card-budget-management': {
+    theme: 'women', label: 'BUDGET', lines: ['カードの使いすぎを', '防ぐ家計管理'], sub: '毎月の請求額に驚かない5つの方法',
+    scene: () => P.phone({ x: 280, y: 160, s: 1.15, screen: P.screenBars('#c9587a'), rot: 6 }) + P.card({ x: 60, y: 480, w: 400, rot: -12, skin: 'rose', label: 'MY CARD' }) + P.calendar({ x: 80, y: 150, s: 0.85, top: '#c9587a', big: '27', small: 'PAY' }),
+  },
+  'single-woman-financial-planner-consultation': {
+    theme: 'women', label: 'CONSULTATION', lines: ['お金の悩みは', 'FPに相談'], sub: 'メリット・費用・選び方と注意点',
+    scene: () => P.bubbles({ x: 120, y: 200, s: 1.15 }) + P.checklist({ x: 380, y: 520, s: 0.85, rows: 3, color: '#c9587a' }) + P.coin({ x: 160, y: 640, r: 60 }) + P.sparkle({ x: 620, y: 150, color: '#ffe066' }),
+  },
+  'single-woman-retirement-fund-guide': {
+    theme: 'women', label: 'RETIREMENT', lines: ['おひとりさまの', '老後資金'], sub: 'いくら必要？ 試算と備え方',
+    scene: () => P.clock({ x: 270, y: 290, r: 150 }) + P.coinStack({ x: 520, y: 760, n: 6, r: 64 }) + P.coinStack({ x: 380, y: 780, n: 3, r: 56 }) + P.plant({ x: 130, y: 780, s: 1.2 }) + P.sparkle({ x: 560, y: 180, color: '#ffe066' }),
+  },
+  'smbc-card-nl-vs-gold-vs-platinum-preferred': {
+    theme: 'smbc', label: 'COMPARISON', lines: ['三井住友カード', '3つのランクを比較'], sub: 'NL・ゴールド・プラチナプリファードの損益分岐点',
+    scene: () => P.card({ x: 70, y: 190, w: 390, rot: -14, skin: 'green', label: 'NL' }) + P.card({ x: 180, y: 340, w: 390, rot: -3, skin: 'gold', label: 'GOLD' }) + P.card({ x: 290, y: 490, w: 390, rot: 9, skin: 'platinum', label: 'PLATINUM' }) + P.sparkle({ x: 640, y: 210, s: 1.2 }),
+  },
+  'smbc-gold-100man-shugyo-guide': {
+    theme: 'smbc', label: 'GOLD CHALLENGE', lines: ['ゴールド(NL)', '100万円修行'], sub: '対象外の支払いと達成ルート',
+    scene: () => P.ring({ x: 430, y: 300, r: 140, pct: 0.78, color: '#f3d27a' }) + P.card({ x: 60, y: 500, w: 420, rot: -10, skin: 'gold', label: 'GOLD' }) + P.sparkle({ x: 160, y: 200, color: '#f3d27a', s: 1.3 }),
+  },
+  welcome: {
+    theme: 'brand', label: 'ABOUT', lines: ['PR-KINGとは'], sub: 'カードと家計の「どっちがお得？」に答える',
+    scene: () => P.chart({ x: 300, y: 140, w: 400, h: 300 }) + P.card({ x: 60, y: 420, w: 400, rot: -10, skin: 'lime', label: 'PR-KING' }) + P.shield({ x: 480, y: 470, s: 0.75, color: '#3dd9c5' }) + P.coin({ x: 160, y: 250, r: 56 }),
+  },
+  'women-credit-card-reskilling-guide': {
+    theme: 'women', label: 'RESKILLING', lines: ['学び直しの費用を', 'ポイントで軽く'], sub: '給付金とカードの組み合わせ方',
+    scene: () => P.book({ x: 230, y: 170, s: 1.15, color: '#c9587a' }) + P.card({ x: 70, y: 500, w: 400, rot: -10, skin: 'rose', label: 'CARD' }) + P.coin({ x: 560, y: 560, r: 58 }) + P.sparkle({ x: 150, y: 220, color: '#ffe066', s: 1.2 }),
+  },
+};
+
+module.exports = { THEMES, SPECS };

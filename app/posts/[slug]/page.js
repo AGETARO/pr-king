@@ -69,7 +69,8 @@ export default async function PostPage({ params }) {
       '@type': 'Article',
       headline: post.title,
       description: post.description,
-      image: post.eyecatch || post.image,
+      // 構造化データの画像は絶対URLにする（生成画像は /images/... の相対パスのため）
+      image: (() => { const img = post.eyecatch || post.image; return img.startsWith('/') ? `${base}${img}` : img; })(),
       datePublished: `${post.published}T00:00:00+09:00`,
       dateModified: `${post.updated}T00:00:00+09:00`,
       mainEntityOfPage: { '@type': 'WebPage', '@id': url },
