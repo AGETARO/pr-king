@@ -1687,3 +1687,32 @@ img {
     align-self: stretch;
   }
 }
+
+/* ===== 記事本文の中盤に入れるバナー（lib/posts.js の insertMidPromo） ===== */
+/* PCでは右サイドバーに同じバナーがあるため、本文内はスマホ（サイドバーが下に回る幅）だけ表示する。 */
+/* 誤タップを防ぐため、前後の本文・ボタンとは十分な余白をとる。 */
+.gizmodo-post-body .promo-inline {
+  text-align: center;
+  margin: 3rem auto;
+  padding: 1rem 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.gizmodo-post-body .promo-inline-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+.gizmodo-post-body .promo-inline a {
+  display: inline-block;
+  max-width: 100%;
+  border: none;
+}
+.gizmodo-post-body .promo-inline-mobile {
+  display: none;
+}
+@media (max-width: 860px) {
+  .gizmodo-post-body .promo-inline-mobile {
+    display: block;
+  }
+}
