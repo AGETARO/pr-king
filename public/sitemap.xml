@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lifetime.pr-king.workers.dev/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://lifetime.pr-king.workers.dev/posts/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://lifetime.pr-king.workers.dev/category/saving/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://lifetime.pr-king.workers.dev/category/business/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -148,8 +148,32 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://lifetime.pr-king.workers.dev/posts/online-printing-business-cards-flyers/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://lifetime.pr-king.workers.dev/posts/personal-ict-security-guide/</loc>
     <lastmod>2026-11-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lifetime.pr-king.workers.dev/posts/rakuten-ichiba-christmas-year-end-sale/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lifetime.pr-king.workers.dev/posts/rakuten-travel-year-end-domestic-trip/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lifetime.pr-king.workers.dev/posts/real-estate-sale-consultation-guide/</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

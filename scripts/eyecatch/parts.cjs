@@ -166,7 +166,9 @@ function percentBadge({ x, y, r = 70, color = '#d7ff3a', ink = '#12151c', text =
 }
 function pill({ x, y, text, bg = '#ffffff', ink = '#12151c', fs = 34, w }) {
   const f = id('sh');
-  const width = w || text.length * fs * 0.62 + fs * 1.4;
+  // 全角文字は1文字ぶん、半角は0.62文字ぶんの幅で計算する
+  const units = [...text].reduce((n, ch) => n + (/[\u0000-\u00ff]/.test(ch) ? 0.62 : 1.05), 0);
+  const width = w || units * fs + fs * 1.4;
   return `<g transform="translate(${x} ${y})"><defs>${shadowDef(f, 12, .25)}</defs><rect x="${-width / 2}" y="${-fs * 0.95}" width="${width}" height="${fs * 1.9}" rx="${fs * 0.95}" fill="${bg}" filter="url(#${f})"/>
   <text y="${fs * 0.35}" text-anchor="middle" font-family="Inter, 'Noto Sans JP'" font-weight="900" font-size="${fs}" fill="${ink}">${text}</text></g>`;
 }
@@ -330,4 +332,56 @@ function plant({ x, y, s = 1 }) {
   <path d="M0 -70 C -60 -80, -80 -130, -70 -150 C -30 -150, 0 -120, 0 -70 Z" fill="#5fd38d"/><path d="M0 -100 C 60 -110, 90 -160, 80 -180 C 40 -180, 0 -150, 0 -100 Z" fill="#3fbf76"/></g>`;
 }
 
-module.exports = { card, coin, coinStack, chart, shield, lock, phone, screenBars, screenLock, gift, calendar, calculator, percentBadge, pill, checklist, cart, parcel, tag, gasPump, receipt, gradCap, piggy, bag, laptop, bubbles, book, clock, ring, sparkle, vsBadge, medal, plant };
+// ---------- suitcase ----------
+function suitcase({ x, y, s = 1, color = '#3cc2c9' }) {
+  const f = id('sh');
+  return `<g transform="translate(${x} ${y}) scale(${s})"><defs>${shadowDef(f, 20, .32)}</defs>
+  <path d="M90 40 V10 a10 10 0 0 1 10 -10 h80 a10 10 0 0 1 10 10 V40" fill="none" stroke="#3a4050" stroke-width="16"/>
+  <rect y="40" width="280" height="330" rx="30" fill="${color}" filter="url(#${f})"/>
+  <rect y="40" width="280" height="330" rx="30" fill="#fff" opacity=".1"/>
+  <rect x="70" y="40" width="18" height="330" fill="#000" opacity=".12"/><rect x="192" y="40" width="18" height="330" fill="#000" opacity=".12"/>
+  <rect x="30" y="230" width="90" height="56" rx="10" fill="#ffd34d" transform="rotate(-8 75 258)"/>
+  <circle cx="200" cy="140" r="34" fill="#fff" opacity=".9"/><path d="M186 140 h28 M200 126 v28" stroke="${color}" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="50" cy="385" r="16" fill="#3a4050"/><circle cx="230" cy="385" r="16" fill="#3a4050"/></g>`;
+}
+function plane({ x, y, s = 1, color = '#ffffff', rot = -18 }) {
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})" fill="${color}">
+  <path d="M0 0 L190 -10 a24 24 0 0 1 0 48 L0 38 Z" /><path d="M70 10 L20 -90 h36 l80 92 Z"/><path d="M70 30 L20 130 h36 l80 -92 Z"/><path d="M0 4 L-30 -40 h22 l40 44 Z"/></g>`;
+}
+// ---------- house ----------
+function house({ x, y, s = 1, wall = '#fff7ea', roof = '#e2674a' }) {
+  const f = id('sh');
+  return `<g transform="translate(${x} ${y}) scale(${s})"><defs>${shadowDef(f, 22, .32)}</defs>
+  <g filter="url(#${f})"><rect x="30" y="150" width="300" height="230" rx="10" fill="${wall}"/></g>
+  <path d="M0 170 L180 20 L360 170 Z" fill="${roof}"/><path d="M0 170 L180 20 L190 28 L20 170 Z" fill="#fff" opacity=".18"/>
+  <rect x="250" y="40" width="40" height="80" fill="#8a4b3a"/>
+  <rect x="140" y="250" width="80" height="130" rx="8" fill="#8a4b3a"/><circle cx="205" cy="318" r="6" fill="#ffd34d"/>
+  <rect x="60" y="210" width="60" height="60" rx="6" fill="#9fd8f0"/><rect x="240" y="210" width="60" height="60" rx="6" fill="#9fd8f0"/>
+  <path d="M90 210 v60 M60 240 h60 M270 210 v60 M240 240 h60" stroke="#fff" stroke-width="5"/></g>`;
+}
+function keyIcon({ x, y, s = 1, color = '#ffd34d', rot = -30 }) {
+  const f = id('sh');
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><defs>${shadowDef(f, 12, .3)}</defs><g filter="url(#${f})">
+  <circle r="54" fill="${color}"/><circle r="20" fill="#7a5a10"/>
+  <rect x="44" y="-14" width="170" height="28" rx="10" fill="${color}"/><rect x="170" y="10" width="20" height="36" rx="5" fill="${color}"/><rect x="130" y="10" width="20" height="28" rx="5" fill="${color}"/></g></g>`;
+}
+// ---------- printer / paper stack ----------
+function printer({ x, y, s = 1, color = '#e9edf2' }) {
+  const f = id('sh');
+  return `<g transform="translate(${x} ${y}) scale(${s})"><defs>${shadowDef(f, 22, .32)}</defs>
+  <rect x="70" y="0" width="240" height="120" rx="8" fill="#fff"/>
+  <rect y="90" width="380" height="180" rx="30" fill="${color}" filter="url(#${f})"/>
+  <rect x="40" y="130" width="60" height="16" rx="8" fill="#5fd38d"/><circle cx="320" cy="140" r="12" fill="#ff7a6a"/>
+  <rect x="60" y="230" width="260" height="20" rx="6" fill="#3a4050"/>
+  <g transform="translate(80 245)"><rect width="220" height="170" fill="#fff"/>
+  <rect x="24" y="24" width="90" height="18" rx="9" fill="#12151c"/><rect x="24" y="58" width="170" height="10" rx="5" fill="#cfd6e4"/><rect x="24" y="80" width="140" height="10" rx="5" fill="#cfd6e4"/>
+  <rect x="24" y="110" width="60" height="40" rx="6" fill="#ff7ab6"/><rect x="96" y="110" width="60" height="40" rx="6" fill="#3cc2c9"/><rect x="168" y="110" width="30" height="40" rx="6" fill="#ffd34d"/></g></g>`;
+}
+function bizCards({ x, y, s = 1 }) {
+  const f = id('sh');
+  const c = (dx, dy, r, fill, ink) => `<g transform="translate(${dx} ${dy}) rotate(${r})" filter="url(#${f})"><rect width="230" height="136" rx="10" fill="${fill}"/>
+  <rect x="22" y="26" width="90" height="16" rx="8" fill="${ink}"/><rect x="22" y="56" width="130" height="9" rx="4" fill="${ink}" opacity=".5"/><rect x="22" y="100" width="100" height="9" rx="4" fill="${ink}" opacity=".5"/><circle cx="190" cy="40" r="20" fill="#d7ff3a"/></g>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})"><defs>${shadowDef(f, 12, .28)}</defs>${c(0, 30, -10, '#12151c', '#fff')}${c(40, 0, 6, '#fff', '#12151c')}</g>`;
+}
+
+module.exports = { suitcase, plane, house, keyIcon, printer, bizCards, card, coin, coinStack, chart, shield, lock, phone, screenBars, screenLock, gift, calendar, calculator, percentBadge, pill, checklist, cart, parcel, tag, gasPump, receipt, gradCap, piggy, bag, laptop, bubbles, book, clock, ring, sparkle, vsBadge, medal, plant };

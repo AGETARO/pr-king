@@ -23,7 +23,7 @@ const fontCss = ['noto-sans-jp/700.css', 'noto-sans-jp/900.css', 'inter/600.css'
 function html(slug, spec) {
   const t = THEMES[spec.theme];
   const longest = Math.max(...spec.lines.map((l) => [...l].length));
-  const fs1 = longest <= 7 ? 104 : longest <= 9 ? 92 : longest <= 10 ? 84 : 76;
+  const fs1 = longest <= 7 ? 104 : longest <= 9 ? 92 : longest <= 10 ? 80 : 74;
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 ${fontCss}
 *{margin:0;padding:0;box-sizing:border-box}

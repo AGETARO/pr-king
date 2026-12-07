@@ -12,6 +12,10 @@ const THEMES = {
   business: { bg: ['#2b2f36', '#0d0f12'], glow: '#ffb259', accent: '#ffb259' },
   women: { bg: ['#b8466e', '#4d1430'], glow: '#ff9ec0', accent: '#ffe066' },
   brand: { bg: ['#16181d', '#000000'], glow: '#d7ff3a', accent: '#d7ff3a' },
+  travel: { bg: ['#1478b8', '#0a2f5c'], glow: '#6fd6ff', accent: '#ffd34d' },
+  shopping: { bg: ['#c8102e', '#5a0614'], glow: '#ff6b6b', accent: '#fff3c4' },
+  home: { bg: ['#1f6f6a', '#0a2c2a'], glow: '#7fe0c4', accent: '#ffd34d' },
+  print: { bg: ['#3b3f9e', '#151640'], glow: '#ff7ab6', accent: '#d7ff3a' },
 };
 
 // Each spec: theme, label (lime pill), headline lines, sub line, scene (SVG in a 740x900 area)
@@ -107,6 +111,22 @@ const SPECS = {
   welcome: {
     theme: 'brand', label: 'ABOUT', lines: ['PR-KINGとは'], sub: 'カードと家計の「どっちがお得？」に答える',
     scene: () => P.chart({ x: 300, y: 140, w: 400, h: 300 }) + P.card({ x: 60, y: 420, w: 400, rot: -10, skin: 'lime', label: 'PR-KING' }) + P.shield({ x: 480, y: 470, s: 0.75, color: '#3dd9c5' }) + P.coin({ x: 160, y: 250, r: 56 }),
+  },
+  'rakuten-travel-year-end-domestic-trip': {
+    theme: 'travel', label: 'TRAVEL', lines: ['年末年始の国内旅行を', '楽天トラベルで予約'], sub: 'スーパーSALEと楽天カードでお得に',
+    scene: () => P.suitcase({ x: 200, y: 280, s: 1.0 }) + P.plane({ x: 380, y: 200, s: 1.0 }) + P.calendar({ x: 470, y: 380, s: 0.9, top: '#1478b8', big: '31', small: 'DEC' }) + P.card({ x: 330, y: 610, w: 340, rot: -8, skin: 'red', label: 'CARD' }) + P.sparkle({ x: 120, y: 180, color: '#ffd34d', s: 1.2 }),
+  },
+  'rakuten-ichiba-christmas-year-end-sale': {
+    theme: 'shopping', label: 'YEAR-END SALE', lines: ['楽天市場の', '年末セール攻略'], sub: 'クリスマス・年末の買い物でポイントを多く',
+    scene: () => P.gift({ x: 100, y: 330, s: 1.0, color: '#2fb36b' }) + P.parcel({ x: 420, y: 470, s: 1.0 }) + P.tag({ x: 360, y: 200, s: 1.05, text: 'SALE', color: '#ffb259' }) + P.card({ x: 300, y: 640, w: 330, rot: -8, skin: 'red', label: 'CARD' }) + P.sparkle({ x: 140, y: 240, color: '#fff3c4', s: 1.3 }) + P.sparkle({ x: 640, y: 330, color: '#ffd34d' }),
+  },
+  'real-estate-sale-consultation-guide': {
+    theme: 'home', label: 'REAL ESTATE', lines: ['マンション・戸建ては', 'まず売却相談から'], sub: '流れ・費用・仲介と買取の違い',
+    scene: () => P.house({ x: 220, y: 260, s: 1.05 }) + P.keyIcon({ x: 520, y: 640, s: 0.9 }) + P.pill({ x: 520, y: 190, text: '無料査定', bg: '#ffd34d', fs: 40 }) + P.sparkle({ x: 120, y: 180, color: '#7fe0c4', s: 1.2 }),
+  },
+  'online-printing-business-cards-flyers': {
+    theme: 'print', label: 'ONLINE PRINT', lines: ['ネット印刷で', '名刺・チラシを安く'], sub: '個人事業主・小さなお店の注文ガイド',
+    scene: () => P.printer({ x: 140, y: 170, s: 1.15 }) + P.bizCards({ x: 360, y: 610, s: 1.0 }) + P.sparkle({ x: 620, y: 160, color: '#d7ff3a', s: 1.2 }),
   },
   'women-credit-card-reskilling-guide': {
     theme: 'women', label: 'RESKILLING', lines: ['学び直しの費用を', 'ポイントで軽く'], sub: '給付金とカードの組み合わせ方',
