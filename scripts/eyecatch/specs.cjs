@@ -12,6 +12,7 @@ const THEMES = {
   business: { bg: ['#2b2f36', '#0d0f12'], glow: '#ffb259', accent: '#ffb259' },
   women: { bg: ['#b8466e', '#4d1430'], glow: '#ff9ec0', accent: '#ffe066' },
   brand: { bg: ['#16181d', '#000000'], glow: '#d7ff3a', accent: '#d7ff3a' },
+  rates: { bg: ['#25324f', '#0b1222'], glow: '#ff8a4c', accent: '#ffb259' },
   travel: { bg: ['#1478b8', '#0a2f5c'], glow: '#6fd6ff', accent: '#ffd34d' },
   shopping: { bg: ['#c8102e', '#5a0614'], glow: '#ff6b6b', accent: '#fff3c4' },
   home: { bg: ['#1f6f6a', '#0a2c2a'], glow: '#7fe0c4', accent: '#ffd34d' },
@@ -111,6 +112,10 @@ const SPECS = {
   welcome: {
     theme: 'brand', label: 'ABOUT', lines: ['PR-KINGとは'], sub: 'カードと家計の「どっちがお得？」に答える',
     scene: () => P.chart({ x: 300, y: 140, w: 400, h: 300 }) + P.card({ x: 60, y: 420, w: 400, rot: -10, skin: 'lime', label: 'PR-KING' }) + P.shield({ x: 480, y: 470, s: 0.75, color: '#3dd9c5' }) + P.coin({ x: 160, y: 250, r: 56 }),
+  },
+  'japan-rate-hike-mortgage-credit-card': {
+    theme: 'rates', label: 'INTEREST RATE', lines: ['金利が上がると', '何が起こる？'], sub: '住宅ローン・カード・預金への影響',
+    scene: () => P.chart({ x: 300, y: 130, w: 400, h: 300, color: '#ffb259' }) + P.house({ x: 70, y: 380, s: 0.8, roof: '#ff8a4c' }) + P.card({ x: 360, y: 560, w: 340, rot: -8, skin: 'navy', label: 'REVO' }) + P.percentBadge({ x: 170, y: 240, r: 80, color: '#ffb259' }),
   },
   'rakuten-travel-year-end-domestic-trip': {
     theme: 'travel', label: 'TRAVEL', lines: ['年末年始の国内旅行を', '楽天トラベルで予約'], sub: 'スーパーSALEと楽天カードでお得に',
