@@ -1586,6 +1586,14 @@ img {
 @media (max-width: 768px) {
   .gizmodo-post-body th:first-child,
   .gizmodo-post-body td:first-child { min-width: 6.5em; }
+  /* 列の多い比較表でセルが細く押しつぶされないよう、最小幅をとって横スクロールさせる */
+  .gizmodo-post-body th,
+  .gizmodo-post-body td {
+    min-width: 7.5em;
+    padding: 0.6rem 0.7rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
 }
 
 /* ===== お問い合わせフォーム（/contact/） ===== */

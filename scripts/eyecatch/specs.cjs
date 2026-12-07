@@ -113,6 +113,10 @@ const SPECS = {
     theme: 'brand', label: 'ABOUT', lines: ['PR-KINGとは'], sub: 'カードと家計の「どっちがお得？」に答える',
     scene: () => P.chart({ x: 300, y: 140, w: 400, h: 300 }) + P.card({ x: 60, y: 420, w: 400, rot: -10, skin: 'lime', label: 'PR-KING' }) + P.shield({ x: 480, y: 470, s: 0.75, color: '#3dd9c5' }) + P.coin({ x: 160, y: 250, r: 56 }),
   },
+  'rent-vs-buy-house-condo-by-region': {
+    theme: 'home', label: 'HOUSING', lines: ['賃貸・マンション・', '戸建て、どれが得？'], sub: '関東・関西、都市部・地方で比較',
+    scene: () => P.building({ x: 170, y: 200, s: 0.95 }) + P.house({ x: 370, y: 350, s: 0.9 }) + P.keyIcon({ x: 240, y: 720, s: 0.75 }) + P.pill({ x: 560, y: 230, text: '比較一覧', bg: '#ffd34d', fs: 40 }) + P.sparkle({ x: 640, y: 680, color: '#7fe0c4', s: 1.2 }),
+  },
   'japan-rate-hike-mortgage-credit-card': {
     theme: 'rates', label: 'INTEREST RATE', lines: ['金利が上がると', '何が起こる？'], sub: '住宅ローン・カード・預金への影響',
     scene: () => P.chart({ x: 300, y: 130, w: 400, h: 300, color: '#ffb259' }) + P.house({ x: 70, y: 380, s: 0.8, roof: '#ff8a4c' }) + P.card({ x: 360, y: 560, w: 340, rot: -8, skin: 'navy', label: 'REVO' }) + P.percentBadge({ x: 170, y: 240, r: 80, color: '#ffb259' }),

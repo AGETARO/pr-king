@@ -384,4 +384,14 @@ function bizCards({ x, y, s = 1 }) {
   return `<g transform="translate(${x} ${y}) scale(${s})"><defs>${shadowDef(f, 12, .28)}</defs>${c(0, 30, -10, '#12151c', '#fff')}${c(40, 0, 6, '#fff', '#12151c')}</g>`;
 }
 
-module.exports = { suitcase, plane, house, keyIcon, printer, bizCards, card, coin, coinStack, chart, shield, lock, phone, screenBars, screenLock, gift, calendar, calculator, percentBadge, pill, checklist, cart, parcel, tag, gasPump, receipt, gradCap, piggy, bag, laptop, bubbles, book, clock, ring, sparkle, vsBadge, medal, plant };
+// ---------- apartment building ----------
+function building({ x, y, s = 1, color = '#e9edf2', win = '#9fd8f0' }) {
+  const f = id('sh');
+  let w = '';
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 3; c++) w += `<rect x="${28 + c * 62}" y="${30 + r * 62}" width="40" height="38" rx="5" fill="${win}" opacity="${(r + c) % 3 ? 1 : 0.6}"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})"><defs>${shadowDef(f, 22, .32)}</defs>
+  <rect width="240" height="440" rx="12" fill="${color}" filter="url(#${f})"/><rect width="240" height="440" rx="12" fill="#000" opacity=".04"/>${w}
+  <rect x="90" y="400" width="60" height="40" rx="4" fill="#3a4050"/></g>`;
+}
+
+module.exports = { building, suitcase, plane, house, keyIcon, printer, bizCards, card, coin, coinStack, chart, shield, lock, phone, screenBars, screenLock, gift, calendar, calculator, percentBadge, pill, checklist, cart, parcel, tag, gasPump, receipt, gradCap, piggy, bag, laptop, bubbles, book, clock, ring, sparkle, vsBadge, medal, plant };
