@@ -1,4 +1,4 @@
-from series import cover, outro, cards, blist, callout, job, steps
+from series import cover, outro, cards, blist, callout, job, steps, ENDSCREEN
 
 EP = dict(no=9, title="お仕事別の活用②　金融・官公庁・政治家", short="お仕事別②_金融・官公庁・政治家", scenes=[
     dict(label="はじめに", html=cover(9, "お仕事別の活用②<br>金融・官公庁・政治家",
@@ -122,6 +122,11 @@ EP = dict(no=9, title="お仕事別の活用②　金融・官公庁・政治家
         (3, "官公庁では、やさしい日本語への書きかえや、要約、よくある質問、多言語の案内に。"),
         (4, "政治家は、論点の整理や意見の分類、想定問答に使えます。事実は必ず確認しましょう。"),
         (5, "次回、第10回は、いよいよ最終回。警察官、消防官、自衛隊の使い方と、シリーズ全体のまとめをお届けします。"),
-        (5, "今日もありがとうございました。またね。"),
+        (5, "今日もありがとうございました。"),
+    ]),
+    dict(label="またね！", endscreen=True, hold=4.0, html=ENDSCREEN, lines=[
+        (0, "このチャンネルでは、AIの使いかたを、やさしく紹介しています。"),
+        (0, "役に立ったら、チャンネル登録と、高評価をしてもらえるとうれしいです。"),
+        (0, "次の動画も、続けて見てくださいね。またね！"),
     ]),
 ])
