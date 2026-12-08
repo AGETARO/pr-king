@@ -1,4 +1,4 @@
-from series import cover, outro, cards, blist, callout, job, steps, chat
+from series import cover, outro, cards, blist, callout, job, steps, chat, ENDSCREEN
 
 EP = dict(no=8, title="お仕事別の活用①　個人商店・飲食業・アパレル", short="お仕事別①_お店・飲食・アパレル", scenes=[
     dict(label="はじめに", html=cover(8, "お仕事別の活用①<br>お店・飲食・アパレル",
@@ -134,6 +134,11 @@ EP = dict(no=8, title="お仕事別の活用①　個人商店・飲食業・ア
         (3, "飲食業では、メニューづくりや外国語対応、仕込みの計画に。ただし、表示は必ず人が確認します。"),
         (4, "アパレルでは、商品説明やコーディネートの提案、在庫の整理、接客のフレーズづくりに使えます。"),
         (5, "次回、第9回は、お仕事別の活用その2。金融、官公庁、政治家の使い方を紹介します。"),
-        (5, "今日もありがとうございました。またね。"),
+        (5, "今日もありがとうございました。"),
+    ]),
+    dict(label="またね！", endscreen=True, hold=4.0, html=ENDSCREEN, lines=[
+        (0, "このチャンネルでは、AIの使いかたを、やさしく紹介しています。"),
+        (0, "役に立ったら、チャンネル登録と、高評価をしてもらえるとうれしいです。"),
+        (0, "次の動画も、続けて見てくださいね。またね！"),
     ]),
 ])
