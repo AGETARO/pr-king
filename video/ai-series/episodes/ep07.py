@@ -1,4 +1,4 @@
-from series import cover, outro, cards, blist, callout, term
+from series import cover, outro, cards, blist, callout, term, ENDSCREEN
 
 TODO_APP = """<div class="stk browser"><div class="bar"><i></i><i></i><i></i><span>index.html</span></div>
 <div class="app"><h4>きょうのToDo</h4>
@@ -155,6 +155,11 @@ EP = dict(no=7, title="Claude Codeで簡単なアプリを作ろう", short="簡
         (3, "改良は、1回に1つずつ。動きを確かめながら進めます。"),
         (4, "困ったら、起きたことや、エラーの文章を、そのまま伝えましょう。"),
         (5, "次回、第8回からは、お仕事別の活用方法です。まずは、個人商店、飲食業、アパレルの使い方を紹介します。"),
-        (5, "今日もありがとうございました。またね。"),
+        (5, "今日もありがとうございました。"),
+    ]),
+    dict(label="またね！", endscreen=True, hold=4.0, html=ENDSCREEN, lines=[
+        (0, "このチャンネルでは、AIの使いかたを、やさしく紹介しています。"),
+        (0, "役に立ったら、チャンネル登録と、高評価をしてもらえるとうれしいです。"),
+        (0, "次の動画も、続けて見てくださいね。またね！"),
     ]),
 ])

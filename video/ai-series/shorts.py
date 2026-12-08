@@ -41,6 +41,10 @@ SHORTS = [
      "AIのChatとCode、なにがちがうか知っていますか？", "くわしくは、本編の第6回で！", (0,)),
     (6, 9, "short_第06回_Claude_Codeを安全に使う約束", ("AIにパソコンを", "まかせる前に"),
      "AIにパソコンの作業をまかせる前に、4つの約束を守りましょう。", "くわしくは、本編の第6回で！", (0,)),
+    (7, 1, "short_第07回_言葉だけでアプリが作れる", ("言葉だけで", "アプリが作れる"),
+     "プログラムを1行も書かずに、アプリが作れるって知っていますか？", "作り方は、本編の第7回で！", ()),
+    (7, 7, "short_第07回_AIで作れるアプリのアイデア", ("AIで作れる", "アプリのアイデア"),
+     "AIといっしょに、こんなアプリが作れます。", "作り方は、本編の第7回で！", (0,)),
     (2, 8, "short_第02回_スマホでAIを便利に使う", ("スマホでAIが", "もっと便利に"),
      "スマホでAIを使うなら、この3つを試して！", "くわしくは、本編の第2回で！", (0,), 1.12),
 ]
@@ -89,9 +93,26 @@ def slide_panel(path):
 def subtitle(text):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
+    def by_punct(f):
+        """Pack the text into lines that break only after 、。？！ (None if a piece is too wide)."""
+        import re
+        pieces = [p for p in re.split(r"(?<=[、。？！])", text) if p]
+        out, cur = [], ""
+        for p in pieces:
+            if d.textlength(cur + p, font=f) <= 900:
+                cur += p
+            elif d.textlength(p, font=f) <= 900:
+                out.append(cur); cur = p
+            else:
+                return None
+        return out + [cur] if cur else out
+
     for size in (42, 38, 35):  # shrink long lines so the bubble stays above the call-to-action bar
         f = font("ZenMaruGothic-Bold.ttf", size)
         lines = build.wrap(text, f, 900, d)
+        nice = by_punct(f)
+        if nice and len(nice) <= 3 and (len(lines) > 1 and lines[0][-1] not in "、。？！"):
+            lines = nice
         if len(lines) <= 3:
             break
     # never leave just one or two characters on the last line
