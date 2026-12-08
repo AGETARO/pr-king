@@ -1,6 +1,6 @@
-from series import cover, outro, cards, steps, blist, callout, term
+from series import cover, outro, cards, steps, blist, callout, term, ENDSCREEN
 
-EP = dict(no=6, title="Claude Code 入門：最初の設定", short="Claude Code 最初の設定", scenes=[
+EP = dict(no=6, as_of="2026年12月", title="Claude Code 入門：最初の設定", short="Claude Code 最初の設定", scenes=[
     dict(label="はじめに", html=cover(6, "Claude Code 入門<br>最初の設定",
          "AIといっしょに、ものづくりをはじめよう",
          ["Claude Codeってなに？", "使うために必要なもの", "ターミナルにふれてみる", "インストールとログイン", "基本の操作と、安全な使いかた"]),
@@ -76,7 +76,7 @@ EP = dict(no=6, title="Claude Code 入門：最初の設定", short="Claude Code
         ("c", "# 新しいターミナルをひらいて、確認", 3),
         ("pr", "claude --version", 3),
         ("ok", "→ バージョン番号が出ればOK", 3),
-    ], height=470) + '<p class="note" data-s="1">※ コマンドは公式ドキュメント（code.claude.com）からコピーしましょう。2026年11月時点の手順です</p>',
+    ], height=470) + '<p class="note" data-s="1">※ コマンドは公式ドキュメント（code.claude.com）からコピーしましょう。2026年12月時点の手順です</p>',
          lines=[
              (0, "では、インストールです。"),
              (1, "Macの場合は、画面のような、カール、から始まるコマンドを、ターミナルに貼りつけて、エンターキーをおします。", "マックの場合は、画面のような、カール、から始まるコマンドを、ターミナルに貼りつけて、エンターキーをおします。"),
@@ -166,5 +166,10 @@ EP = dict(no=6, title="Claude Code 入門：最初の設定", short="Claude Code
         (4, "作業用のフォルダで、許可の中身を読みながら、安全に使いましょう。"),
         (5, "次回、第7回は、いよいよClaude Codeで、簡単なアプリを作ります。楽しみにしていてくださいね。"),
         (5, "今日もおつかれさまでした。"),
+    ]),
+    dict(label="またね！", endscreen=True, hold=4.0, html=ENDSCREEN, lines=[
+        (0, "このチャンネルでは、AIの使いかたを、やさしく紹介しています。"),
+        (0, "役に立ったら、チャンネル登録と、高評価をしてもらえるとうれしいです。"),
+        (0, "次の動画も、続けて見てくださいね。またね！"),
     ]),
 ])

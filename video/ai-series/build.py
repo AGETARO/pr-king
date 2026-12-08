@@ -111,8 +111,8 @@ def wrap(text, font, maxw, draw):
     lines, cur = [], ""
     for ch in text:
         if not fits(cur + ch) and ch not in "、。」）！？ー":
-            cut = max(cur.rfind("、"), cur.rfind("。"))
-            if cut >= len(cur) * 0.6:
+            cut = max(cur.rfind("、"), cur.rfind("。"), cur.rfind("？"), cur.rfind("！"))
+            if cut >= len(cur) * 0.4:
                 lines.append(cur[:cut + 1]); cur = cur[cut + 1:]
             else:
                 lines.append(cur); cur = ""

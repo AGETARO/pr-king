@@ -1,0 +1,19 @@
+【タイトル】
+AIのChatとCode、なにがちがう？｜Claude Codeってなに #ClaudeCode #AI #shorts
+
+【説明文】
+AIのChatとCode、ちがいはここです。
+・Chat：会話で答えや文章をもらう。使うときは自分でコピーしてはりつける
+・Code：パソコンの中のファイルを、直接つくる・なおす・動かして確かめる
+Chatは「相談相手」、Codeは「となりで手を動かしてくれる相棒」です。
+
+Claude Code のインストールから基本の操作までは、本編「第6回 Claude Code 入門：最初の設定」で解説しています。
+▶ 関連動画のリンクから、本編を見てね！
+
+ナビ犬「たぬき」といっしょに、AIのはじめかたを全10回で学ぶシリーズです。
+チャンネル登録で、次回もいっしょにお散歩しましょう🐾
+
+音声：VOICEVOX:ずんだもん
+本動画は Anthropic 社とは関係のない非公式の解説です。Claude および Claude Code は Anthropic PBC の商標です。
+
+#ClaudeCode #Claude #生成AI #プログラミング初心者 #AI #shorts
