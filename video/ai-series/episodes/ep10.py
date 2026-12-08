@@ -1,6 +1,6 @@
-from series import cover, cards, steps, blist, callout, job, NAVI_NAME, VOICE_CREDIT
+from series import cover, cards, steps, blist, callout, job, NAVI_NAME, VOICE_CREDIT, ENDSCREEN
 
-EP = dict(no=10, title="お仕事別の活用③　警察官・消防官・自衛隊　と、シリーズのまとめ", short="お仕事別③_警察・消防・自衛隊とまとめ", scenes=[
+EP = dict(no=10, as_of="2026年12月", title="お仕事別の活用③　警察官・消防官・自衛隊　と、シリーズのまとめ", short="お仕事別③_警察・消防・自衛隊とまとめ", scenes=[
     dict(label="はじめに", html=cover(10, "お仕事別の活用③<br>警察・消防・自衛隊",
          "そして、全10回のまとめ",
          ["まず守るべき前提", "警察官", "消防官", "自衛隊", "シリーズのまとめと、これから"]),
@@ -133,10 +133,15 @@ EP = dict(no=10, title="お仕事別の活用③　警察官・消防官・自�
 <h1>おつかれさまでした！</h1><p>AIと、いっしょに歩いていこう。</p>
 <div class="credits">ナビ犬：{NAVI_NAME}（実写）<br>音声：{VOICE_CREDIT}<br>
 フォント：Zen Maru Gothic・Mochiy Pop One（SIL Open Font License 1.1）／ Noto Color Emoji（SIL OFL 1.1）<br>
-料金・手順は2026年11月時点の情報です。本動画はAnthropic社とは関係のない非公式の解説です。<br>Claude および Claude Code は Anthropic PBC の商標です。</div></div>""", lines=[
+料金・手順は2026年12月時点の情報です。本動画はAnthropic社とは関係のない非公式の解説です。<br>Claude および Claude Code は Anthropic PBC の商標です。</div></div>""", lines=[
         (0, "全10回、最後まで見てくれて、本当にありがとうございました。"),
         (0, "AIは、こわいものでも、むずかしいものでもありません。上手に使えば、あなたの毎日と仕事を、しっかり支えてくれる相棒になります。"),
         (0, "まずは今日、ひとつ話しかけるところから、はじめてみてくださいね。"),
-        (0, "ナビ犬のたぬきでした。またどこかで、いっしょにお散歩しましょう。"),
+        (0, "ナビ犬のたぬきでした。"),
+    ]),
+    dict(label="またね！", endscreen=True, hold=4.0, html=ENDSCREEN.replace("次の動画", "第1回から<br>見直す").replace("見てくれてありがとう！", "全10回、ありがとう！"), lines=[
+        (0, "このチャンネルでは、AIの使いかたを、やさしく紹介しています。"),
+        (0, "役に立ったら、チャンネル登録と、高評価をしてもらえるとうれしいです。"),
+        (0, "わすれたところは、第1回から見直してみてくださいね。またどこかで、いっしょにお散歩しましょう。"),
     ]),
 ])
