@@ -1,4 +1,4 @@
-from series import cover, outro, cards, steps, blist, callout, chat
+from series import cover, outro, cards, steps, blist, callout, chat, ENDSCREEN
 
 EP = dict(no=4, title="Chatの基本の使い方", short="Chatの基本", scenes=[
     dict(label="はじめに", html=cover(4, "Chatの<br>基本の使い方",
@@ -146,5 +146,10 @@ EP = dict(no=4, title="Chatの基本の使い方", short="Chatの基本", scenes
         (4, "ファイルや画像も使えますが、個人情報の入ったものは渡さないこと。"),
         (5, "次回、第5回は、伝わるプロンプトの書き方です。AIへのお願いの仕方を少し工夫するだけで、答えの質がぐっと上がりますよ。"),
         (5, "今日も最後まで見てくれて、ありがとうございました。"),
+    ]),
+    dict(label="またね！", endscreen=True, hold=4.0, html=ENDSCREEN, lines=[
+        (0, "このチャンネルでは、AIの使いかたを、やさしく紹介しています。"),
+        (0, "役に立ったら、チャンネル登録と、高評価をしてもらえるとうれしいです。"),
+        (0, "次の動画も、続けて見てくださいね。またね！"),
     ]),
 ])

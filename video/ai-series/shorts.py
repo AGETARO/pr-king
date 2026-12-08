@@ -29,6 +29,10 @@ SHORTS = [
      "AIって、無料でどこまで使えるの？", "くわしくは、本編の第3回で！", (5,)),
     (3, 8, "short_第03回_無料版を上手に使うコツ", ("無料版AIを", "上手に使うコツ"),
      "無料版のAIを、上手に使う4つのコツです。", "くわしくは、本編の第3回で！", (0,)),
+    (4, 7, "short_第04回_就活でのAIの使いかた", ("就活でAIを", "使うなら"),
+     "就職活動でAIを使うなら、この3つがおすすめです。", "くわしくは、本編の第4回で！", (0,), 1.05),
+    (4, 8, "short_第04回_こんなときどうする", ("AIの答えが", "イマイチなときは"),
+     "AIの答えがイマイチなとき、どうしていますか？", "くわしくは、本編の第4回で！", (0, 5)),
     (2, 8, "short_第02回_スマホでAIを便利に使う", ("スマホでAIが", "もっと便利に"),
      "スマホでAIを使うなら、この3つを試して！", "くわしくは、本編の第2回で！", (0,), 1.12),
 ]
@@ -77,9 +81,17 @@ def slide_panel(path):
 def subtitle(text):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    f = font("ZenMaruGothic-Bold.ttf", 42)
-    lines = build.wrap(text, f, 900, d)
-    lh = 58
+    for size in (42, 38, 35):  # shrink long lines so the bubble stays above the call-to-action bar
+        f = font("ZenMaruGothic-Bold.ttf", size)
+        lines = build.wrap(text, f, 900, d)
+        if len(lines) <= 3:
+            break
+    # never leave just one or two characters on the last line
+    if len(lines) > 1 and len(lines[-1]) <= 3:
+        take = len(lines[-2]) // 3
+        lines[-1] = lines[-2][-take:] + lines[-1]
+        lines[-2] = lines[-2][:-take]
+    lh = int(size * 1.38)
     y0, x0, x1 = 1490, 50, 1030
     h = lh * len(lines) + 44
     d.rounded_rectangle((x0 + 7, y0 + 7, x1 + 7, y0 + h + 7), 30, fill=INK)
