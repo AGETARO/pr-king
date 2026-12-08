@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Vertical YouTube Shorts (1080x1920, under 60 s) cut from an episode.
+Text stays out of the area YouTube covers with its own UI; the last seconds point at the related-video link.
 
 Usage: python3 shorts.py <build_work_dir> --photo 犬.jpg [--engine http://localhost:50021]
 Needs the episode to have been built first (reuses its slide images and narration).
@@ -70,6 +71,13 @@ def outlined(d, xy, text, f, fill=INK, stroke=(255, 255, 255, 255), sw=12, ancho
     d.text(xy, text, font=f, fill=fill, stroke_width=sw, stroke_fill=stroke, anchor=anchor)
 
 
+# YouTube draws its own title, channel name, "▶ related video" link and buttons over the bottom ~25 %
+# and the right edge of a Short. Everything we need to be read stays inside this safe zone.
+SAFE_X0, SAFE_X1, SAFE_Y1 = 40, 930, 1420
+CX = (SAFE_X0 + SAFE_X1) // 2
+OUTRO = "続きは、画面の下のリンクから、本編を見てね！"
+
+
 def background(title, ep_no, ep_title):
     im = Image.new("RGBA", (W, H), SKY)
     d = ImageDraw.Draw(im)
@@ -77,72 +85,99 @@ def background(title, ep_no, ep_title):
         for x in range(0, W, 46):
             d.ellipse((x + 18, y + 18, x + 28, y + 28), fill=(205, 229, 247, 255))
     # series badge
-    d.rounded_rectangle((60, 70, 520, 140), 35, fill=INK)
-    d.text((290, 105), f"{series.SERIES}　第{ep_no}回より", font=font("ZenMaruGothic-Black.ttf", 34), fill="white", anchor="mm")
+    d.rounded_rectangle((SAFE_X0, 150, 520, 214), 32, fill=INK)
+    d.text(((SAFE_X0 + 520) // 2, 182), f"{series.SERIES}　第{ep_no}回より", font=font("ZenMaruGothic-Black.ttf", 32), fill="white", anchor="mm")
     # hook title
-    big = font("MochiyPopOne-Regular.ttf", 104)
-    outlined(d, (W // 2, 250), title[0], big, sw=14)
-    outlined(d, (W // 2, 380), title[1], big, sw=14)
-    # bottom call to action
-    d.rounded_rectangle((50, 1770, 1030, 1880), 30, fill=SUN, outline=INK, width=6)
-    d.text((W // 2, 1825), f"続きは本編「第{ep_no}回」で！ チャンネル登録もよろしく", font=font("ZenMaruGothic-Black.ttf", 36), fill=INK, anchor="mm")
+    big = font("MochiyPopOne-Regular.ttf", 92)
+    outlined(d, (CX, 300), title[0], big, sw=14)
+    outlined(d, (CX, 415), title[1], big, sw=14)
     return im
+
+
+def end_card(t):
+    """Last seconds: point at YouTube's '▶ related video' link at the bottom of the screen."""
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle((SAFE_X0 + 8, 1018, SAFE_X1 + 8, 1288), 34, fill=INK)
+    d.rounded_rectangle((SAFE_X0, 1010, SAFE_X1, 1280), 34, fill=(255, 255, 255, 255), outline=INK, width=7)
+    outlined(d, (CX, 1085), "続きは本編で！", font("MochiyPopOne-Regular.ttf", 72), sw=0)
+    f = font("ZenMaruGothic-Black.ttf", 50)
+    a_, b_ = "画面下の「", "本編」をタップ"
+    wa, wb, tri = d.textlength(a_, font=f), d.textlength(b_, font=f), 44   # the font has no ▶, so draw it
+    x = CX - (wa + tri + wb) / 2
+    d.text((x, 1200), a_, font=f, fill=INK, anchor="lm")
+    tx = x + wa + 4
+    d.polygon([(tx, 1182), (tx + 32, 1200), (tx, 1218)], fill=INK)
+    d.text((x + wa + tri, 1200), b_, font=f, fill=INK, anchor="lm")
+    # bouncing arrow pointing down at the related-video link
+    bob = int(18 * abs(math.sin(math.pi * t * 1.6)))
+    x, y = 210, 1300 + bob
+    arrow = [(x - 40, y), (x + 40, y), (x + 40, y + 60), (x + 85, y + 60), (x, y + 140), (x - 85, y + 60), (x - 40, y + 60)]
+    d.polygon([(px + 6, py + 6) for px, py in arrow], fill=INK)
+    d.polygon(arrow, fill=SUN, outline=INK, width=7)
+    return img
 
 
 def slide_panel(path):
     sl = Image.open(path).convert("RGBA").crop((40, 120, 1340, 860))  # content area only
-    sl = sl.resize((960, 546), Image.LANCZOS)
-    panel = Image.new("RGBA", (980, 566), (0, 0, 0, 0))
+    pw = SAFE_X1 - SAFE_X0 - 10
+    ph = round(pw * 740 / 1300)
+    sl = sl.resize((pw, ph), Image.LANCZOS)
+    panel = Image.new("RGBA", (pw + 10, ph + 10), (0, 0, 0, 0))
     d = ImageDraw.Draw(panel)
-    d.rounded_rectangle((10, 10, 979, 565), 30, fill=INK)
+    d.rounded_rectangle((10, 10, pw + 9, ph + 9), 30, fill=INK)
     mask = Image.new("L", sl.size, 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, sl.width - 1, sl.height - 1), 26, fill=255)
     panel.paste(sl, (0, 0), mask)
-    ImageDraw.Draw(panel).rounded_rectangle((0, 0, 959, 545), 26, outline=INK, width=6)
+    ImageDraw.Draw(panel).rounded_rectangle((0, 0, pw - 1, ph - 1), 26, outline=INK, width=6)
     return panel
+
+
+BUB_X0, BUB_X1, BUB_Y0 = 262, SAFE_X1, 1010   # bubble area right of the dog card
 
 
 def subtitle(text):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
+    maxw = BUB_X1 - BUB_X0 - 50
+
     def by_punct(f):
         """Pack the text into lines that break only after 、。？！ (None if a piece is too wide)."""
         import re
         pieces = [p for p in re.split(r"(?<=[、。？！])", text) if p]
         out, cur = [], ""
         for p in pieces:
-            if d.textlength(cur + p, font=f) <= 900:
+            if d.textlength(cur + p, font=f) <= maxw:
                 cur += p
-            elif d.textlength(p, font=f) <= 900:
+            elif d.textlength(p, font=f) <= maxw:
                 out.append(cur); cur = p
             else:
                 return None
         return out + [cur] if cur else out
 
-    for size in (42, 38, 35):  # shrink long lines so the bubble stays above the call-to-action bar
+    for size in (40, 37, 34, 31):  # shrink long lines so the bubble stays inside the safe zone
         f = font("ZenMaruGothic-Bold.ttf", size)
-        lines = build.wrap(text, f, 900, d)
+        lh = int(size * 1.42)
+        lines = build.wrap(text, f, maxw, d)
         nice = by_punct(f)
-        if nice and len(nice) <= 3 and (len(lines) > 1 and lines[0][-1] not in "、。？！"):
+        if nice and len(nice) <= len(lines) + 1 and lines[0][-1] not in "、。？！":
             lines = nice
-        if len(lines) <= 3:
+        if BUB_Y0 + lh * len(lines) + 40 <= SAFE_Y1:
             break
     # never leave just one or two characters on the last line
     if len(lines) > 1 and len(lines[-1]) <= 3:
         take = len(lines[-2]) // 3
         lines[-1] = lines[-2][-take:] + lines[-1]
         lines[-2] = lines[-2][:-take]
-    lh = int(size * 1.38)
-    x0, x1 = 50, 1030
-    h = lh * len(lines) + 44
-    y0 = min(1490, 1740 - h)  # long subtitles grow upward so they never touch the call-to-action bar
-    d.rounded_rectangle((x0 + 7, y0 + 7, x1 + 7, y0 + h + 7), 30, fill=INK)
-    tail = [(380, y0 + 6), (420, y0 - 46), (460, y0 + 6)]
+    h = lh * len(lines) + 40
+    x0, x1, y0 = BUB_X0, BUB_X1, BUB_Y0
+    d.rounded_rectangle((x0 + 7, y0 + 7, x1 + 7, y0 + h + 7), 28, fill=INK)
+    tail = [(x0 + 6, y0 + 60), (x0 - 44, y0 + 90), (x0 + 6, y0 + 110)]   # points left, at the dog
     d.polygon(tail, fill=(255, 255, 255, 255), outline=INK, width=5)
-    d.rounded_rectangle((x0, y0, x1, y0 + h), 30, fill=(255, 255, 255, 255), outline=INK, width=5)
-    d.polygon([(386, y0 + 8), (420, y0 - 38), (454, y0 + 8)], fill=(255, 255, 255, 255))
+    d.rounded_rectangle((x0, y0, x1, y0 + h), 28, fill=(255, 255, 255, 255), outline=INK, width=5)
+    d.polygon([(x0 + 8, y0 + 66), (x0 - 30, y0 + 90), (x0 + 8, y0 + 104)], fill=(255, 255, 255, 255))
     for k, ln in enumerate(lines):
-        d.text((W // 2, y0 + 22 + k * lh + lh // 2), ln, font=f, fill=INK, anchor="mm")
+        d.text(((x0 + x1) // 2, y0 + 20 + k * lh + lh // 2), ln, font=f, fill=INK, anchor="mm")
     return img
 
 
@@ -173,16 +208,21 @@ def make_short(cfg, work, avatar, engine, out_dir):
         if j in skip:
             continue
         seq.append((read_wav(f"{wd}/tts/{si:02d}_{j:02d}.wav"), ln[1], ln[0]))
+    outro = OUTRO
     seq.append((build.tts(outro, f"{work}/shorts/{name}_outro.wav", engine), outro, sc["lines"][-1][0]))
+    raw = sum(len(a) for a, _, _ in seq) / SR + 0.45 * (len(seq) - 1) + 0.3 + 2.2
+    speed = max(speed, min(1.15, raw / 59.0))   # keep the Short under 60 s
     audio, events, t = [np.zeros(int(SR * 0.3), np.float32)], [], 0.3
-    if speed != 1.0:
+    if speed > 1.001:
         seq = [(tempo(a, speed), sub, step) for a, sub, step in seq]
     spans = []
     for k, (a, sub, step) in enumerate(seq):
         events.append((t, step, sub))
         spans.append((t, t + len(a) / SR, sub))
         audio.append(a); t += len(a) / SR
-        g = 0.45 if k < len(seq) - 1 else 1.0
+        if k == len(seq) - 1:
+            end_t = t - len(a) / SR          # end card shows from the start of the outro line
+        g = 0.45 if k < len(seq) - 1 else 2.2
         audio.append(np.zeros(int(SR * g), np.float32)); t += g
     audio = np.concatenate(audio); audio = audio / max(1e-6, np.abs(audio).max()) * 0.89
     total = len(audio) / SR
@@ -223,11 +263,14 @@ def make_short(cfg, work, avatar, engine, out_dir):
         if sub not in subs:
             subs[sub] = subtitle(sub)
         frame = bg.copy()
-        frame.alpha_composite(panels[step], (50, 470))
-        card = avatar.frame(mouth[fr], nod[fr], tilt[fr], lift[fr], sway[fr])
-        dy = round(2 * math.sin(2 * math.pi * tf / 4.5))
-        frame.alpha_composite(card, (W // 2 - card.width // 2, 1040 + dy))
-        frame.alpha_composite(subs[sub])
+        frame.alpha_composite(panels[step], (SAFE_X0, 480))
+        if tf < end_t:
+            card = avatar.frame(mouth[fr], nod[fr], tilt[fr], lift[fr], sway[fr])
+            dy = round(2 * math.sin(2 * math.pi * tf / 4.5))
+            frame.alpha_composite(card, (SAFE_X0, 1010 + dy))
+            frame.alpha_composite(subs[sub])
+        else:
+            frame.alpha_composite(end_card(tf - end_t))
         enc.stdin.write(frame.convert("RGB").tobytes())
     enc.stdin.close(); enc.wait()
     final = os.path.join(out_dir, f"{name}.mp4")
@@ -250,7 +293,7 @@ def main():
     os.makedirs(out, exist_ok=True)
     def small_card(im):
         c = build.photo_card(im, series.FACE)
-        return c.resize((int(c.width * 0.75), int(c.height * 0.75)), Image.LANCZOS)
+        return c.resize((int(c.width * 0.44), int(c.height * 0.44)), Image.LANCZOS)
     avatar = talking_photo.Avatar(a.photo, series.MOUTH, series.GESTURE, small_card)
     for cfg in SHORTS:
         if a.ep and cfg[0] not in a.ep:
