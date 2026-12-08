@@ -1,4 +1,4 @@
-from series import cover, outro, cards, blist, callout
+from series import cover, outro, cards, blist, callout, ENDSCREEN
 
 KEYS = '<div class="keys"><span class="key k1">役割</span><span class="key k2">目的・背景</span><span class="key k3">条件</span><span class="key k4">出力形式</span></div>'
 
@@ -137,6 +137,11 @@ EP = dict(no=5, title="伝わるプロンプトの書き方", short="伝わる�
         (3, "先に質問してもらう、段階に分ける、といった工夫も効果的です。"),
         (4, "テンプレートを保存して、くり返し使ってくださいね。"),
         (5, "これでChat編はおしまいです。次回、第6回からは、Claude Codeに挑戦します。まずは最初の設定から、いっしょにやっていきましょう。"),
-        (5, "今日もありがとうございました。またね。"),
+        (5, "今日もありがとうございました。"),
+    ]),
+    dict(label="またね！", endscreen=True, hold=4.0, html=ENDSCREEN, lines=[
+        (0, "このチャンネルでは、AIの使いかたを、やさしく紹介しています。"),
+        (0, "役に立ったら、チャンネル登録と、高評価をしてもらえるとうれしいです。"),
+        (0, "次の動画も、続けて見てくださいね。またね！"),
     ]),
 ])
