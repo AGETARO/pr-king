@@ -1,12 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>PR-KING</title>
+    <title>Lifetime Money</title>
     <link>https://lifetime.pr-king.workers.dev/</link>
     <description>クレジットカード・新NISA・節約のお金メディア</description>
     <language>ja</language>
     <atom:link href="https://lifetime.pr-king.workers.dev/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sun, 06 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Lifetime Moneyとは？クレカ・お金の賢い選び方を発信するメディア</title>
+      <link>https://lifetime.pr-king.workers.dev/posts/welcome/</link>
+      <guid isPermaLink="true">https://lifetime.pr-king.workers.dev/posts/welcome/</guid>
+      <pubDate>Thu, 10 Dec 2026 15:00:00 GMT</pubDate>
+      <description>Lifetime Moneyは、クレジットカード・新NISA・節約・住まいなど「一生つきあうお金」の選び方を、公式情報をもとにやさしく比較・解説するメディアです。</description>
+    </item>
     <item>
       <title>日本の金利が上がると何が起こる？住宅ローン・クレジットカード・預金への影響と、今からできる備え【2026年12月】</title>
       <link>https://lifetime.pr-king.workers.dev/posts/japan-rate-hike-mortgage-credit-card/</link>
@@ -182,13 +189,6 @@
       <pubDate>Thu, 19 Nov 2026 15:00:00 GMT</pubDate>
       <category>三井住友カード</category>
       <description>三井住友カード ゴールド（NL）を年会費永年無料にする「100万円修行」のガイド。何が対象で何が対象外なのかを整理。Amazonギフト券やバーチャルカードチャージ、税金払いなど無理な無駄遣いをせず安全に100万円を達成する方法を大公開。</description>
-    </item>
-    <item>
-      <title>PR-KINGとは？クレカ・お金の賢い選び方を発信するメディア</title>
-      <link>https://lifetime.pr-king.workers.dev/posts/welcome/</link>
-      <guid isPermaLink="true">https://lifetime.pr-king.workers.dev/posts/welcome/</guid>
-      <pubDate>Thu, 19 Nov 2026 15:00:00 GMT</pubDate>
-      <description>PR-KINGは、クレジットカード・NISA・節約など「お金の使い方」を比較・解説するメディアです。</description>
     </item>
     <item>
       <title>【2026年最新】三井住友カード（NL）・ゴールド・プラチナプリファードを比較｜損益分岐点と失敗しない選び方</title>

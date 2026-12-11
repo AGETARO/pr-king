@@ -1724,3 +1724,29 @@ img {
     display: block;
   }
 }
+
+/* ===== ヘッダーのロゴ: サイト名が長くても1行に収める ===== */
+.gizmodo-logo-pill,
+.header-pill-btn {
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .header-container {
+    padding: 0 1rem;
+    gap: 0.5rem;
+  }
+  .header-center {
+    min-width: 0;
+  }
+  .gizmodo-logo-pill {
+    font-size: 1.05rem;
+    padding: 6px 16px;
+  }
+  .header-right {
+    width: auto;
+    gap: 0.4rem;
+  }
+  .header-pill-btn {
+    white-space: nowrap;
+  }
+}

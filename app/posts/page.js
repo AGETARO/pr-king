@@ -8,9 +8,9 @@ import PostsBrowser, { PostsView } from '../../components/PostsBrowser';
 
 export const metadata = {
   title: 'ALL STORIES 記事一覧',
-  description: 'PR-KINGに掲載されているすべての記事一覧です。',
+  description: 'Lifetime Moneyに掲載されているすべての記事一覧です。',
   alternates: { canonical: '/posts/' },
-  openGraph: withOg({ title: 'ALL STORIES 記事一覧', description: 'PR-KINGに掲載されているすべての記事一覧です。' }, '/posts/'),
+  openGraph: withOg({ title: 'ALL STORIES 記事一覧', description: 'Lifetime Moneyに掲載されているすべての記事一覧です。' }, '/posts/'),
 };
 
 export default function PostsPage() {

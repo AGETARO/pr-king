@@ -110,8 +110,8 @@ const SPECS = {
     scene: () => P.ring({ x: 430, y: 300, r: 140, pct: 0.78, color: '#f3d27a' }) + P.card({ x: 60, y: 500, w: 420, rot: -10, skin: 'gold', label: 'GOLD' }) + P.sparkle({ x: 160, y: 200, color: '#f3d27a', s: 1.3 }),
   },
   welcome: {
-    theme: 'brand', label: 'ABOUT', lines: ['PR-KINGとは'], sub: 'カードと家計の「どっちがお得？」に答える',
-    scene: () => P.chart({ x: 300, y: 140, w: 400, h: 300 }) + P.card({ x: 60, y: 420, w: 400, rot: -10, skin: 'lime', label: 'PR-KING' }) + P.shield({ x: 480, y: 470, s: 0.75, color: '#3dd9c5' }) + P.coin({ x: 160, y: 250, r: 56 }),
+    theme: 'brand', label: 'ABOUT', lines: ['Lifetime Moneyとは'], sub: 'カードと家計の「どっちがお得？」に答える',
+    scene: () => P.chart({ x: 300, y: 140, w: 400, h: 300 }) + P.card({ x: 60, y: 420, w: 400, rot: -10, skin: 'lime', label: 'LIFETIME' }) + P.shield({ x: 480, y: 470, s: 0.75, color: '#3dd9c5' }) + P.coin({ x: 160, y: 250, r: 56 }),
   },
   'rent-vs-buy-house-condo-by-region': {
     theme: 'home', label: 'HOUSING', lines: ['賃貸・マンション・', '戸建て、どれが得？'], sub: '関東・関西、都市部・地方で比較',

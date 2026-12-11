@@ -52,7 +52,7 @@ h1 span{display:block;white-space:nowrap}
   <div class="bar"></div>
   <p class="sub">${spec.sub}</p>
 </div>
-<div class="brand">PR-KING</div>
+<div class="brand">Lifetime Money</div>
 <svg class="scene" viewBox="0 0 740 900" xmlns="http://www.w3.org/2000/svg">${spec.scene()}</svg>
 </body></html>`;
 }

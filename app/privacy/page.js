@@ -13,7 +13,7 @@ import {
 
 export const metadata = {
   title: 'プライバシーポリシー',
-  description: 'PR-KINGにおける個人情報・アクセス解析・Cookie・広告配信・アフィリエイトの取り扱いについて定めたプライバシーポリシーです。',
+  description: 'Lifetime Moneyにおける個人情報・アクセス解析・Cookie・広告配信・アフィリエイトの取り扱いについて定めたプライバシーポリシーです。',
   alternates: { canonical: '/privacy/' },
   openGraph: withOg({}, '/privacy/'),
 };

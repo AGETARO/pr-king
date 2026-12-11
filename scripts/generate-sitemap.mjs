@@ -57,7 +57,7 @@ fs.writeFileSync(path.join(process.cwd(), 'public/sitemap.xml'), xml);
 console.log(`sitemap.xml: ${urls.length} URLs`);
 
 // ---- RSS 2.0（public/feed.xml）: 新着の購読（Feedly等）と、検索エンジンへの更新通知に使う ----
-const SITE_NAME = process.env.SITE_NAME || 'PR-KING';
+const SITE_NAME = process.env.SITE_NAME || 'Lifetime Money';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // 日付は日本時間 0:00 として扱う（記事ページの datePublished と同じ基準）
 const rfc822 = (d) => new Date(`${d}T00:00:00+09:00`).toUTCString();
