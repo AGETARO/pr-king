@@ -4,7 +4,7 @@ import path from 'path';
 import matter from 'gray-matter';
 import { HUBS } from '../lib/hubs.js';
 
-const SITE_URL = (process.env.SITE_URL || 'https://lifetime.pr-king.workers.dev').replace(/\/$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://lifetime-money.com').replace(/\/$/, '');
 const postsDir = path.join(process.cwd(), 'content/posts');
 
 function toDate(v) {

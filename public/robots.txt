@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lifetime.pr-king.workers.dev/sitemap.xml
+Sitemap: https://lifetime-money.com/sitemap.xml
 
