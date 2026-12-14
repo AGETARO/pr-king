@@ -6,7 +6,23 @@
     <description>クレジットカード・新NISA・節約のお金メディア</description>
     <language>ja</language>
     <atom:link href="https://lifetime-money.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Thu, 10 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <item>
+      <title>プロのFPから無料でお金の基本を学ぶ｜女性向け「IOSマネーセミナー」の内容と、参加前に知っておきたいこと</title>
+      <link>https://lifetime-money.com/posts/ios-money-seminar-women/</link>
+      <guid isPermaLink="true">https://lifetime-money.com/posts/ios-money-seminar-women/</guid>
+      <pubDate>Sun, 13 Dec 2026 15:00:00 GMT</pubDate>
+      <category>節約・家計</category>
+      <description>新NISA、iDeCo、保険、節約、結婚や出産のお金。気になるけれど、一人で調べるのは大変です。プロのFPが講師を務める女性向けの無料セミナー「IOSマネーセミナー」で学べる内容、会場・オンラインの参加方法、参加する前に知っておきたい注意点をまとめました。</description>
+    </item>
+    <item>
+      <title>Square（スクエア）でお店のカード決済を始める｜手数料・入金のタイミング・導入の流れを個人事業主向けに解説【2026年】</title>
+      <link>https://lifetime-money.com/posts/square-card-payment-small-business/</link>
+      <guid isPermaLink="true">https://lifetime-money.com/posts/square-card-payment-small-business/</guid>
+      <pubDate>Sun, 13 Dec 2026 15:00:00 GMT</pubDate>
+      <category>事業者の経費管理</category>
+      <description>個人事業主や小さなお店がクレジットカード決済を始めるなら、初期費用・月額費用0円のSquare（スクエア）が手軽です。対面2.5%などの決済手数料、最短翌営業日の入金の条件、必要な端末と費用、申し込みから使い始めるまでの流れ、導入前に確認したい注意点をまとめました。</description>
+    </item>
     <item>
       <title>Lifetime Moneyとは？クレカ・お金の賢い選び方を発信するメディア</title>
       <link>https://lifetime-money.com/posts/welcome/</link>
@@ -229,22 +245,6 @@
       <pubDate>Mon, 16 Nov 2026 15:00:00 GMT</pubDate>
       <category>クレジットカードの選び方・比較</category>
       <description>年会費・還元率・特典の違いから、定番のクレジットカード4枚を比較。コンビニなどで最大7%還元（条件あり）の三井住友カード(NL)から、Amazon・スタバでお得なJCB CARD W、楽天カードまで、スペックと特典を比較します。</description>
-    </item>
-    <item>
-      <title>ホワイトハッカーを目指す小学生の育て方｜論理的思考力・ITの学び方・親が教えたい倫理</title>
-      <link>https://lifetime-money.com/posts/how-to-become-white-hat-hacker-for-kids/</link>
-      <guid isPermaLink="true">https://lifetime-money.com/posts/how-to-become-white-hat-hacker-for-kids/</guid>
-      <pubDate>Sun, 08 Nov 2026 15:00:00 GMT</pubDate>
-      <category>セキュリティ</category>
-      <description>サイバー社会を守る最高峰の専門職「ホワイトハッカー」。小学生のお子さんを持つ保護者に向けて、ホワイトハッカーという仕事の概要、家庭で始められるプログラミング・論理的思考の学び方、必ず伝えたい倫理（やってはいけないこと）を解説します。</description>
-    </item>
-    <item>
-      <title>個人でできるセキュリティ対策｜子どもから50代まで、今日から始めるICT防御の基本</title>
-      <link>https://lifetime-money.com/posts/personal-ict-security-guide/</link>
-      <guid isPermaLink="true">https://lifetime-money.com/posts/personal-ict-security-guide/</guid>
-      <pubDate>Sun, 08 Nov 2026 15:00:00 GMT</pubDate>
-      <category>セキュリティ</category>
-      <description>小学生の子どもを持つ保護者や、50代以上の社会人に向けて、スマホや家庭内Wi-Fiの乗っ取り、フィッシング詐欺、サポート詐欺から大切な家族と資産を守るための「個人で今すぐできる実践的セキュリティ対策」を完全網羅。</description>
     </item>
   </channel>
 </rss>

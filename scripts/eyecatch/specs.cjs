@@ -113,6 +113,14 @@ const SPECS = {
     theme: 'brand', label: 'ABOUT', lines: ['Lifetime Moneyとは'], sub: 'カードと家計の「どっちがお得？」に答える',
     scene: () => P.chart({ x: 300, y: 140, w: 400, h: 300 }) + P.card({ x: 60, y: 420, w: 400, rot: -10, skin: 'lime', label: 'LIFETIME' }) + P.shield({ x: 480, y: 470, s: 0.75, color: '#3dd9c5' }) + P.coin({ x: 160, y: 250, r: 56 }),
   },
+  'square-card-payment-small-business': {
+    theme: 'business', label: 'CASHLESS', lines: ['お店のカード決済を', 'Squareで始める'], sub: '手数料・入金のタイミング・導入の流れ',
+    scene: () => P.phone({ x: 120, y: 200, s: 1.1, screen: P.screenBars('#ffb259'), rot: -6 }) + P.card({ x: 300, y: 520, w: 380, rot: -10, skin: 'navy', label: 'CARD' }) + P.pill({ x: 520, y: 220, text: '初期費用0円', bg: '#ffb259', fs: 40 }) + P.coin({ x: 560, y: 420, r: 56 }) + P.sparkle({ x: 640, y: 120, color: '#ffb259' }),
+  },
+  'ios-money-seminar-women': {
+    theme: 'women', label: 'MONEY SEMINAR', lines: ['プロのFPから', '無料でお金を学ぶ'], sub: '女性向けマネーセミナーの内容と注意点',
+    scene: () => P.bubbles({ x: 120, y: 180, s: 1.1 }) + P.book({ x: 300, y: 520, s: 0.95, color: '#c9587a' }) + P.pill({ x: 200, y: 640, text: '参加無料', bg: '#ffe066', fs: 40 }) + P.sparkle({ x: 640, y: 150, color: '#ffe066' }),
+  },
   'rent-vs-buy-house-condo-by-region': {
     theme: 'home', label: 'HOUSING', lines: ['賃貸・マンション・', '戸建て、どれが得？'], sub: '関東・関西、都市部・地方で比較',
     scene: () => P.building({ x: 170, y: 200, s: 0.95 }) + P.house({ x: 370, y: 350, s: 0.9 }) + P.keyIcon({ x: 240, y: 720, s: 0.75 }) + P.pill({ x: 560, y: 230, text: '比較一覧', bg: '#ffd34d', fs: 40 }) + P.sparkle({ x: 640, y: 680, color: '#7fe0c4', s: 1.2 }),
