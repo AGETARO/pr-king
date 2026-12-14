@@ -11,6 +11,13 @@ export default {
     const url = new URL(request.url);
     const host = url.hostname;
 
+    // Google Search Console の所有権確認ファイル（/google<英数字>.html）は転送しない。
+    // 旧URLのプロパティの所有権を確認し直されたときに、転送のせいで失敗しないようにするため。
+    // 静的ファイルの配信側が「.html」を省いたURL（/google<英数字>）へ同じホスト内で案内するので、そちらも対象にする。
+    if (/^\/google[0-9a-z]+(\.html)?$/.test(url.pathname)) {
+      return env.ASSETS.fetch(request);
+    }
+
     if (host.endsWith('.workers.dev') || host === `www.${CANONICAL_HOST}`) {
       url.protocol = 'https:';
       url.hostname = CANONICAL_HOST;
