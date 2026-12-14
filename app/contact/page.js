@@ -1,6 +1,6 @@
-// app/contact/page.js - お問い合わせフォーム（FormSubmit 経由でメール送信）
+// app/contact/page.js - お問い合わせフォーム（送信は worker/contact.js が Cloudflare のメール送信機能で運営者に届ける）
 import Link from 'next/link';
-import { SITE_NAME, SITE_URL, CONTACT_NAME, CONTACT_FORM_ENDPOINT, withOg } from '../../lib/site';
+import { SITE_NAME, CONTACT_NAME, withOg } from '../../lib/site';
 
 export const metadata = {
   title: 'お問い合わせ',
@@ -12,8 +12,6 @@ export const metadata = {
 const TOPICS = ['記事内容について（誤りのご指摘など）', '掲載・広告・提携のご相談', 'サイトの不具合', 'その他'];
 
 export default function ContactPage() {
-  const base = SITE_URL.replace(/\/$/, '');
-
   return (
     <div className="gizmodo-main-container">
       <nav className="gizmodo-breadcrumbs" aria-label="パンくずリスト">
@@ -35,27 +33,23 @@ export default function ContactPage() {
           </p>
         </div>
 
-        <form className="contact-form" action={CONTACT_FORM_ENDPOINT} method="POST" acceptCharset="UTF-8">
-          {/* FormSubmit の設定（送信後の移動先・件名・メール形式・迷惑メール対策） */}
-          <input type="hidden" name="_next" value={`${base}/contact/thanks/`} />
-          <input type="hidden" name="_subject" value={`【${SITE_NAME}】お問い合わせが届きました`} />
-          <input type="hidden" name="_template" value="table" />
+        <form className="contact-form" action="/api/contact" method="POST" acceptCharset="UTF-8">
+          {/* 迷惑メール対策: 人には見えない入力欄。ここに何か入っていたら機械による送信とみなす */}
           <input type="text" name="_honey" className="contact-honeypot" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
           <label className="contact-field">
             <span className="contact-label">お名前 <em>必須</em></span>
-            <input type="text" name="お名前" required maxLength={100} autoComplete="name" />
+            <input type="text" name="name" required maxLength={100} autoComplete="name" />
           </label>
 
           <label className="contact-field">
             <span className="contact-label">メールアドレス <em>必須</em></span>
-            {/* name="email" にすると、届いたメールの「返信」でそのまま相手に返信できる */}
             <input type="email" name="email" required maxLength={200} autoComplete="email" inputMode="email" />
           </label>
 
           <label className="contact-field">
             <span className="contact-label">お問い合わせの種類</span>
-            <select name="種類" defaultValue={TOPICS[0]}>
+            <select name="topic" defaultValue={TOPICS[0]}>
               {TOPICS.map((t) => (
                 <option key={t} value={t}>{t}</option>
               ))}
@@ -64,11 +58,11 @@ export default function ContactPage() {
 
           <label className="contact-field">
             <span className="contact-label">お問い合わせ内容 <em>必須</em></span>
-            <textarea name="お問い合わせ内容" required rows={8} maxLength={5000} />
+            <textarea name="message" required rows={8} maxLength={5000} />
           </label>
 
           <label className="contact-agree">
-            <input type="checkbox" name="プライバシーポリシーへの同意" value="同意する" required />
+            <input type="checkbox" name="agree" value="yes" required />
             <span>
               <Link href="/privacy/">プライバシーポリシー</Link>に同意して送信します <em>必須</em>
             </span>
