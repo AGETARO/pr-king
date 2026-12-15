@@ -1,5 +1,5 @@
 // app/contact/error/page.js - お問い合わせを送信できなかったとき（検索結果には出さない）
-import Link from 'next/link';
+import ContactErrorDetail from '../../../components/ContactErrorDetail';
 
 export const metadata = {
   title: 'お問い合わせを送信できませんでした',
@@ -15,7 +15,7 @@ export default function ContactErrorPage() {
         <div className="gizmodo-post-body">
           <p>申し訳ありません。入力内容に不足があったか、一時的な不具合のため、お問い合わせを送信できませんでした。</p>
           <p>お手数ですが、お名前・メールアドレス・お問い合わせ内容・プライバシーポリシーへの同意を確認のうえ、もう一度お送りください。</p>
-          <p><Link href="/contact/">お問い合わせフォームへ戻る</Link></p>
+          <ContactErrorDetail />
         </div>
       </article>
     </div>

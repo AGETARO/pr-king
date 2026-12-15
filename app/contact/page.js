@@ -64,7 +64,8 @@ export default function ContactPage() {
           <label className="contact-agree">
             <input type="checkbox" name="agree" value="yes" required />
             <span>
-              <Link href="/privacy/">プライバシーポリシー</Link>に同意して送信します <em>必須</em>
+              {/* 入力中の内容が消えないよう、別タブで開く */}
+              <a href="/privacy/" target="_blank" rel="noopener">プライバシーポリシー（別タブで開きます）</a>に同意して送信します <em>必須</em>
             </span>
           </label>
 

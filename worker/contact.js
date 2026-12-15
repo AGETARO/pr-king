@@ -62,7 +62,7 @@ export async function handleContact(request, env) {
   try {
     form = await request.formData();
   } catch {
-    return redirect(request, '/contact/error/');
+    return redirect(request, '/contact/error/?r=form');
   }
 
   // 人には見えない入力欄に何か入っていたら、機械による迷惑送信とみなして、送らずに完了ページへ
@@ -74,10 +74,10 @@ export async function handleContact(request, env) {
   const message = String(form.get('message') || '').replace(/\r\n?/g, '\n').trim().slice(0, LIMITS.message);
   const agreed = form.get('agree') === 'yes';
 
-  if (!name || !EMAIL_RE.test(email) || !message || !agreed) return redirect(request, '/contact/error/');
+  if (!name || !EMAIL_RE.test(email) || !message || !agreed) return redirect(request, '/contact/error/?r=input');
   if (!env.CONTACT_TO || !env.CONTACT_EMAIL) {
     console.error('contact: CONTACT_TO secret or CONTACT_EMAIL binding is not configured');
-    return redirect(request, '/contact/error/');
+    return redirect(request, `/contact/error/?r=${!env.CONTACT_TO ? 'no-secret' : 'no-binding'}`);
   }
 
   const sentAt = new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' });
@@ -99,8 +99,9 @@ export async function handleContact(request, env) {
     const raw = buildMime({ to: env.CONTACT_TO, replyTo: email, subject: `【${SITE_NAME}】お問い合わせ：${topic}`, body });
     await env.CONTACT_EMAIL.send(new EmailMessage(FROM_ADDRESS, env.CONTACT_TO, raw));
   } catch (e) {
+    // 失敗の理由（宛先が未確認、Email Routing が未有効など）を管理画面のログで確認できるよう出力する
     console.error('contact: send failed', e && e.message);
-    return redirect(request, '/contact/error/');
+    return redirect(request, '/contact/error/?r=send');
   }
 
   return redirect(request, '/contact/thanks/');
