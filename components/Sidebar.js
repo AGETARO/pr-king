@@ -113,6 +113,9 @@ export default function Sidebar({ clusters = [], pickupPosts = [], currentSlug =
 
       {/* 6. アフィリエイトバナー（300x250） */}
       <PromoBanner id="rect" />
+
+      {/* 7. アフィリエイトバナー（A8.net／ETC協同組合 ガソリンカード 300x200） */}
+      <PromoBanner id="gasA8" />
     </aside>
   );
 }
