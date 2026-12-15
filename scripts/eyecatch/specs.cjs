@@ -113,6 +113,10 @@ const SPECS = {
     theme: 'brand', label: 'ABOUT', lines: ['Lifetime Moneyとは'], sub: 'カードと家計の「どっちがお得？」に答える',
     scene: () => P.chart({ x: 300, y: 140, w: 400, h: 300 }) + P.card({ x: 60, y: 420, w: 400, rot: -10, skin: 'lime', label: 'LIFETIME' }) + P.shield({ x: 480, y: 470, s: 0.75, color: '#3dd9c5' }) + P.coin({ x: 160, y: 250, r: 56 }),
   },
+  'houjin-etc-card-year-end': {
+    theme: 'business', label: 'FOR BUSINESS', lines: ['年末年始の高速代を', '法人ETCカードで管理'], sub: '審査なしで作れる協同組合のETCカード',
+    scene: () => P.calendar({ x: 430, y: 150, s: 1.0, top: '#ffb259', big: '26', small: 'DEC' }) + P.receipt({ x: 130, y: 180, s: 1.0, rot: -6 }) + P.card({ x: 240, y: 520, w: 400, rot: -8, skin: 'orange', label: 'ETC', sub: 'CORP' }) + P.pill({ x: 560, y: 470, text: '審査なし', bg: '#d7ff3a', fs: 40 }) + P.sparkle({ x: 120, y: 140, color: '#ffb259' }),
+  },
   'square-card-payment-small-business': {
     theme: 'business', label: 'CASHLESS', lines: ['お店のカード決済を', 'Squareで始める'], sub: '手数料・入金のタイミング・導入の流れ',
     scene: () => P.phone({ x: 120, y: 200, s: 1.1, screen: P.screenBars('#ffb259'), rot: -6 }) + P.card({ x: 300, y: 520, w: 380, rot: -10, skin: 'navy', label: 'CARD' }) + P.pill({ x: 520, y: 220, text: '初期費用0円', bg: '#ffb259', fs: 40 }) + P.coin({ x: 560, y: 420, r: 56 }) + P.sparkle({ x: 640, y: 120, color: '#ffb259' }),

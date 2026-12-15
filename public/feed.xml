@@ -6,7 +6,15 @@
     <description>クレジットカード・新NISA・節約のお金メディア</description>
     <language>ja</language>
     <atom:link href="https://lifetime-money.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sun, 13 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <item>
+      <title>法人ETCカードで年末年始の高速代をまとめて管理｜審査なしで作れる協同組合のETCカードと、休日割引が使えない日【2026-27年】</title>
+      <link>https://lifetime-money.com/posts/houjin-etc-card-year-end/</link>
+      <guid isPermaLink="true">https://lifetime-money.com/posts/houjin-etc-card-year-end/</guid>
+      <pubDate>Mon, 14 Dec 2026 15:00:00 GMT</pubDate>
+      <category>事業者の経費管理</category>
+      <description>年末年始は、帰省・配送・現場の移動で高速道路の利用が一気に増える時期です。法人ETCカードがあれば、社員の立て替えをなくし、高速代を1枚の請求書にまとめられます。クレジット審査なしで新設法人・個人事業主でも作れる協同組合の法人ETCカードのメリットと、2026-27年の休日割引の対象外日、申し込みの注意点をまとめました。</description>
+    </item>
     <item>
       <title>プロのFPから無料でお金の基本を学ぶ｜女性向け「IOSマネーセミナー」の内容と、参加前に知っておきたいこと</title>
       <link>https://lifetime-money.com/posts/ios-money-seminar-women/</link>
@@ -237,14 +245,6 @@
       <pubDate>Mon, 16 Nov 2026 15:00:00 GMT</pubDate>
       <category>新NISA・資産運用</category>
       <description>ジュニアNISA廃止後、新NISA時代に子どもの教育資金を準備する方法を解説。学資保険とNISA投資の比較シミュレーション、どんな家庭が活用すべきかの判断基準、失敗しないファンドの選び方まで完全網羅。</description>
-    </item>
-    <item>
-      <title>クレジットカードのおすすめ4選｜還元率・年会費・特典を比較【2026年】</title>
-      <link>https://lifetime-money.com/posts/recommended-credit-cards-ranking/</link>
-      <guid isPermaLink="true">https://lifetime-money.com/posts/recommended-credit-cards-ranking/</guid>
-      <pubDate>Mon, 16 Nov 2026 15:00:00 GMT</pubDate>
-      <category>クレジットカードの選び方・比較</category>
-      <description>年会費・還元率・特典の違いから、定番のクレジットカード4枚を比較。コンビニなどで最大7%還元（条件あり）の三井住友カード(NL)から、Amazon・スタバでお得なJCB CARD W、楽天カードまで、スペックと特典を比較します。</description>
     </item>
   </channel>
 </rss>
