@@ -6,7 +6,15 @@
     <description>クレジットカード・新NISA・節約のお金メディア</description>
     <language>ja</language>
     <atom:link href="https://lifetime-money.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 14 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <item>
+      <title>【iDeCo】これから始めよう！節税しながら老後資金をつくる基本と、松井証券を選ぶメリット【2026年12月改正対応】</title>
+      <link>https://lifetime-money.com/posts/ideco-start-matsui-securities/</link>
+      <guid isPermaLink="true">https://lifetime-money.com/posts/ideco-start-matsui-securities/</guid>
+      <pubDate>Tue, 15 Dec 2026 15:00:00 GMT</pubDate>
+      <category>新NISA・iDeCo・資産運用</category>
+      <description>iDeCo（個人型確定拠出年金）は、掛金が全額所得控除になり、運用益も非課税で老後資金をつくれる制度です。2026年12月の改正で70歳まで加入できるようになり、会社員の掛金の上限も大きく上がりました。iDeCoの基本と節税額の目安、運営管理手数料0円・低コスト商品が充実した松井証券のiDeCoのメリット、始め方と注意点をまとめました。</description>
+    </item>
     <item>
       <title>法人ETCカードで年末年始の高速代をまとめて管理｜審査なしで作れる協同組合のETCカードと、休日割引が使えない日【2026-27年】</title>
       <link>https://lifetime-money.com/posts/houjin-etc-card-year-end/</link>
@@ -195,7 +203,7 @@
       <link>https://lifetime-money.com/posts/nisa-creca-tsumitate-comparison-2026/</link>
       <guid isPermaLink="true">https://lifetime-money.com/posts/nisa-creca-tsumitate-comparison-2026/</guid>
       <pubDate>Thu, 19 Nov 2026 15:00:00 GMT</pubDate>
-      <category>新NISA・資産運用</category>
+      <category>新NISA・iDeCo・資産運用</category>
       <description>新NISAで月10万円クレカ積立するならどの証券会社とクレジットカードの組み合わせが一番お得？SBI証券×三井住友、楽天証券×楽天カード、マネックス証券等のポイント還元率、年間付与額、付与条件の改悪ポイントまで完全比較。</description>
     </item>
     <item>
@@ -237,14 +245,6 @@
       <pubDate>Mon, 16 Nov 2026 15:00:00 GMT</pubDate>
       <category>節約・家計</category>
       <description>相次ぐ値上げやインフレの時代に、食費を極端に削らず、家計に余力をつくる実践的な節約術を解説。通信費や光熱費など固定費の見直しから、キャッシュレス・ポイ活、ふるさと納税のフル活用まで、今日からできる具体策を網羅。</description>
-    </item>
-    <item>
-      <title>子ども名義のNISAは始められる？大学資金づくりの方法と学資保険との違い</title>
-      <link>https://lifetime-money.com/posts/junior-nisa-kids-investment-guide/</link>
-      <guid isPermaLink="true">https://lifetime-money.com/posts/junior-nisa-kids-investment-guide/</guid>
-      <pubDate>Mon, 16 Nov 2026 15:00:00 GMT</pubDate>
-      <category>新NISA・資産運用</category>
-      <description>ジュニアNISA廃止後、新NISA時代に子どもの教育資金を準備する方法を解説。学資保険とNISA投資の比較シミュレーション、どんな家庭が活用すべきかの判断基準、失敗しないファンドの選び方まで完全網羅。</description>
     </item>
   </channel>
 </rss>
