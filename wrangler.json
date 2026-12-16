@@ -3,6 +3,8 @@
   "name": "lifetime",
   "main": "worker/index.js",
   "compatibility_date": "2024-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
   "routes": [
     { "pattern": "lifetime-money.com", "custom_domain": true },
     { "pattern": "www.lifetime-money.com", "custom_domain": true }
