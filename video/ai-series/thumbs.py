@@ -19,6 +19,7 @@ THUMBS = [
     (8, "お店の仕事", "×AI", "個人商店・飲食業・アパレル", "work"),
     (9, "金融・役所", "×AI", "金融・官公庁・政治家", "work"),
     (10, "警察・消防", "×AI", "警察官・消防官・自衛隊", "work"),
+    (0, "AIに入れちゃ", "ダメな情報", "完全版｜OK・NGクイズつき", "work"),   # 特別編 sp01
 ]
 GROUP = {  # background, pattern dot colour
     "start": ("#FFC738", "#FFD866"),
@@ -62,7 +63,7 @@ def html(ep, l1, l2, sub, group, dog_uri):
     a, b, c = (VARIANTS[(ep + k) % len(VARIANTS)] for k in range(3))
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
 <div class="bg" style="background:{bg};background-image:radial-gradient({dot} 22%,transparent 23%);background-size:46px 46px"></div>
-<div class="series"><div class="ep">第{ep}回</div><div class="sname">{series.SERIES}</div></div>
+<div class="series"><div class="ep">{"第%d回" % ep if ep else "特別編"}</div><div class="sname">{series.SERIES}</div></div>
 <div class="big" style="font-size:{size}px"><span>{l1}</span><span>{l2}</span></div>
 <div class="subrow"><div class="sub">{sub}</div><div class="ic" style="position:static;transform:rotate(8deg)">{dog_icon(*c, size=104)}</div></div>
 <div class="dog"><img src="{dog_uri}"></div>
@@ -104,7 +105,7 @@ def main():
         for ep, l1, l2, sub, g in THUMBS:
             p = os.path.join(HERE, f".thumb_{ep:02d}.html")
             open(p, "w", encoding="utf-8").write(html(ep, l1, l2, sub, g, uri))
-            jobs.append(dict(html=p, out=os.path.join(out, f"thumb_{ep:02d}.png")))
+            jobs.append(dict(html=p, out=os.path.join(out, f"thumb_{ep:02d}.png" if ep else "thumb_sp01.png")))
         js = r"""const { chromium } = require('playwright'); const fs=require('fs');
 (async()=>{const jobs=JSON.parse(fs.readFileSync(process.argv[2]));const b=await chromium.launch();
 const p=await b.newPage({viewport:{width:1280,height:720}});
