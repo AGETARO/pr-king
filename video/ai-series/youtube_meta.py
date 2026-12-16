@@ -12,6 +12,21 @@ import build, series  # noqa: E402
 
 TAGS = "#AI #生成AI #Claude #ClaudeCode #AI初心者 #AIのはじめかた"
 
+# YouTube titles: what the viewer gets comes first (the "▶ related video" link on Shorts and search
+# results only show the beginning), the series number goes last.
+YT_TITLES = {
+    1: "生成AIってなに？初心者はどれを使えばいい？おすすめはClaude｜AIのはじめかた【第1回】",
+    2: "AIに入れてはいけない情報と、Claudeの安全な始め方｜登録から最初の質問まで【第2回】",
+    3: "AIは無料でどこまで使える？Claudeの無料版と有料版（Pro・Max・Ultra）のちがい【第3回】",
+    4: "就活・仕事で使えるAIの話しかけ方｜答えがイマイチなときの直し方【第4回】",
+    5: "AIへの頼み方で答えが変わる！伝わるプロンプトの書き方とテンプレート【第5回】",
+    6: "プログラミング経験ゼロでもOK｜Claude Codeのインストールと最初の設定【第6回】",
+    7: "言葉だけでアプリが作れる｜Claude CodeでToDoリストを作ってみた【第7回】",
+    8: "お店の仕事はAIでこう変わる｜個人商店・飲食店・アパレルの活用例【第8回】",
+    9: "AIの答えを仕事で使う前に｜金融・役所・政治家の活用例と正確さを高めるコツ【第9回】",
+    10: "警察・消防・自衛隊のAI活用と、AI時代に大切な4つの力｜シリーズ最終回【第10回】",
+}
+
 
 def ts(t):
     t = int(t)
@@ -44,7 +59,7 @@ def main():
     eps = [importlib.import_module(f"episodes.ep{n:02d}").EP for n in range(1, 11)]
     for k, ep in enumerate(eps):
         no = ep["no"]
-        title = f"【第{no}回】{ep['title']}｜{series.SERIES}（初心者・研修向け）"
+        title = YT_TITLES.get(no) or f"{ep['title']}｜{series.SERIES}【第{no}回】"
         prev_l = f"◀ 前回：第{no - 1}回 {eps[k - 1]['title']}（ここに第{no - 1}回のURL）" if k else ""
         next_l = f"▶ 次回：第{no + 1}回 {eps[k + 1]['title']}" if k < 9 else "▶ 全10回、おつかれさまでした！"
         ch = "\n".join(f"{ts(st)} {lb}" for st, lb in chapters(ep, work))

@@ -132,8 +132,8 @@ def frame(no, label, html, css_href, total=10):
         walk.append(f'<i class="{cls}">{inner}</i>')
     walk_html = "<b></b>".join(walk)
     return f"""<!doctype html><html lang="ja"><head><meta charset="utf-8"><link rel="stylesheet" href="{css_href}"></head><body>
-<div class="tag">第{no}回</div><div class="chapter">{label}</div>
-<div class="walk">{walk_html}</div><div class="walk-label">{SERIES}　全10回</div>
+<div class="tag">{"第%d回" % no if no else "特別編"}</div><div class="chapter">{label}</div>
+{"" if not no else f'<div class="walk">{walk_html}</div><div class="walk-label">{SERIES}　全10回</div>'}
 <div class="side"><div class="nametag"><span>{NAVI_ROLE}</span>{NAVI_NAME}</div></div>
 <div class="content">{html}</div></body></html>"""
 

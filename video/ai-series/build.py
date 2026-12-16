@@ -178,7 +178,7 @@ def build_episode(ep, work, avatar, engine, preview=None):
     audio = np.concatenate(audio)
     def _ts(x):
         ms = int(round(x * 1000)); return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
-    with open(f"{work}/第{no:02d}回_{ep['short']}.srt", "w", encoding="utf-8") as f:
+    with open(f"{work}/{ep.get('file') or f'第{no:02d}回_{ep["short"]}'}.srt", "w", encoding="utf-8") as f:
         for k, (a0, a1, sub) in enumerate(srt, 1):
             f.write(f"{k}\n{_ts(a0)} --> {_ts(a1)}\n{sub}\n\n")
     audio = audio / max(1e-6, np.abs(audio).max()) * 0.89
@@ -239,7 +239,8 @@ def build_episode(ep, work, avatar, engine, preview=None):
         frame.alpha_composite(avatar.frame(mouth[f], nod[f], tilt[f], lift[f], sway[f]), (CARD_BOX[0], CARD_BOX[1] + dy))
         enc.stdin.write(frame.convert("RGB").tobytes())
     enc.stdin.close(); enc.wait()
-    final = f"{work}/第{no:02d}回_{ep['short']}.mp4"
+    stem = ep.get("file") or f"第{no:02d}回_{ep['short']}"
+    final = f"{work}/{stem}.mp4"
     sh("ffmpeg", "-y", "-loglevel", "error", "-i", out_v, "-i", f"{wd}/narration.wav", "-c:v", "copy",
        "-c:a", "aac", "-b:a", "160k", "-af", "loudnorm=I=-16:TP=-1.5", "-ar", "48000", "-shortest",
        "-movflags", "+faststart", final)
@@ -257,8 +258,8 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.work, exist_ok=True)
     avatar = talking_photo.Avatar(a.photo, series.MOUTH, series.GESTURE, lambda im: photo_card(im, series.FACE))
-    for n in [int(x) for x in a.ep.split(",")]:
-        ep = importlib.import_module(f"episodes.ep{n:02d}").EP
+    for n in a.ep.split(","):   # 1..10, or a module name such as sp01 (special episodes)
+        ep = importlib.import_module(f"episodes.ep{int(n):02d}" if n.isdigit() else f"episodes.{n}").EP
         build_episode(ep, a.work, avatar, a.engine, a.preview)
 
 
