@@ -145,8 +145,8 @@ export default async function PostPage({ params }) {
               dangerouslySetInnerHTML={{ __html: post.contentHtml }}
             />
 
-            {/* 記事末尾の広告バナー（728x90） */}
-            <PromoBanner id="wideA" wide />
+            {/* 記事末尾の広告バナー（楽天市場 468x60） */}
+            <PromoBanner id="wideB" wide />
 
             {/* 記事末尾のシェアエリア */}
             <div className="gizmodo-bottom-share">
