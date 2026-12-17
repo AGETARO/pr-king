@@ -28,8 +28,8 @@ export default function Sidebar({ clusters = [], pickupPosts = [], currentSlug =
 
   return (
     <aside className="gizmodo-sidebar">
-      {/* 1. アフィリエイトバナー（もしもアフィリエイト） */}
-      <PromoBanner id="rectB" />
+      {/* 1. アフィリエイトバナー（もしもアフィリエイト）: 楽天トラベル → 楽天トラベル観光体験 */}
+      <PromoBanner id="travel" />
       <PromoBanner id="wideC" />
 
       {/* 1-2. アフィリエイトバナー（もしもアフィリエイト） */}
@@ -116,6 +116,9 @@ export default function Sidebar({ clusters = [], pickupPosts = [], currentSlug =
 
       {/* 7. アフィリエイトバナー（A8.net／ETC協同組合 ガソリンカード 300x200） */}
       <PromoBanner id="gasA8" />
+
+      {/* 8. アフィリエイトバナー（もしもアフィリエイト／不動産SHOPナカジツ 300x250）。サイドバーの一番下 */}
+      <PromoBanner id="rectB" />
     </aside>
   );
 }
