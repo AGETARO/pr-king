@@ -113,6 +113,10 @@ const SPECS = {
     theme: 'brand', label: 'ABOUT', lines: ['Lifetime Moneyとは'], sub: 'カードと家計の「どっちがお得？」に答える',
     scene: () => P.chart({ x: 300, y: 140, w: 400, h: 300 }) + P.card({ x: 60, y: 420, w: 400, rot: -10, skin: 'lime', label: 'LIFETIME' }) + P.shield({ x: 480, y: 470, s: 0.75, color: '#3dd9c5' }) + P.coin({ x: 160, y: 250, r: 56 }),
   },
+  'rakuten-card-merits': {
+    theme: 'shopping', label: 'CREDIT CARD', lines: ['楽天カードの', 'メリット7つ'], sub: '年会費無料・還元率1%・楽天市場でさらに得',
+    scene: () => P.bag({ x: 380, y: 150, s: 0.9 }) + P.card({ x: 80, y: 420, w: 460, rot: -10, skin: 'red', label: 'CARD' }) + P.pill({ x: 220, y: 230, text: '年会費0円', bg: '#fff3c4', fs: 42 }) + P.coin({ x: 610, y: 640, r: 60 }) + P.sparkle({ x: 640, y: 150, color: '#fff3c4', s: 1.2 }),
+  },
   'ideco-start-matsui-securities': {
     theme: 'nisa', label: 'iDeCo', lines: ['iDeCoを', 'これから始めよう'], sub: '節税しながら老後資金をつくる基本',
     scene: () => P.chart({ x: 250, y: 160, w: 440, h: 320, color: '#ffd34d' }) + P.coinStack({ x: 160, y: 760, n: 5, r: 62 }) + P.plant({ x: 330, y: 760, s: 1.1 }) + P.pill({ x: 560, y: 600, text: '掛金が全額控除', bg: '#ffd34d', fs: 36 }) + P.sparkle({ x: 160, y: 200, color: '#ffd34d', s: 1.2 }),
