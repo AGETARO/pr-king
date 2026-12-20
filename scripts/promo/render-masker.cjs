@@ -40,16 +40,16 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 ${fontCss}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:600px;height:500px;overflow:hidden}
-body{font-family:'Noto Sans JP',sans-serif;background:linear-gradient(150deg,#12352f 0%,#0b1f1c 100%);color:#fff;position:relative}
-.glow{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(70px);background:#2fd39a;opacity:.28;right:-120px;top:-120px}
-.tag{position:absolute;left:36px;top:30px;font-family:Inter,'Noto Sans JP';font-weight:900;font-size:20px;letter-spacing:.08em;color:#12151c;background:#d7ff3a;padding:6px 16px;border-radius:999px}
+body{font-family:'Noto Sans JP',sans-serif;background:linear-gradient(150deg,#FFFACD 0%,#FAFAD2 55%,#F5DEB3 100%);color:#3E2C1C;position:relative}
+.glow{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(70px);background:#DEB887;opacity:.45;right:-120px;top:-120px}
+.tag{position:absolute;left:36px;top:30px;font-family:Inter,'Noto Sans JP';font-weight:900;font-size:20px;letter-spacing:.08em;color:#fff;background:#8B5E34;padding:6px 16px;border-radius:999px}
 .brand{position:absolute;left:36px;top:84px;font-weight:900;font-size:30px;letter-spacing:.02em}
-.brand small{display:block;font-family:Inter;font-weight:800;font-size:18px;color:#9fe8cc;letter-spacing:.12em;margin-top:2px}
+.brand small{display:block;font-family:Inter;font-weight:800;font-size:18px;color:#A0703F;letter-spacing:.12em;margin-top:2px}
 h1{position:absolute;left:36px;top:180px;font-weight:900;font-size:35px;line-height:1.25;letter-spacing:.01em}
-.points{position:absolute;left:36px;top:296px;font-weight:700;font-size:20px;line-height:1.7;color:rgba(255,255,255,.88)}
-.points b{color:#d7ff3a}
-.btn{position:absolute;left:36px;bottom:30px;font-weight:900;font-size:24px;color:#12151c;background:#d7ff3a;padding:14px 30px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
-.photo{position:absolute;right:30px;top:96px;width:236px;height:286px;background:#e9f2ee;border-radius:18px;border:8px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.4);transform:rotate(4deg);overflow:hidden}
+.points{position:absolute;left:36px;top:296px;font-weight:700;font-size:20px;line-height:1.7;color:#4A3726}
+.points b{color:#A0703F}
+.btn{position:absolute;left:36px;bottom:30px;font-weight:900;font-size:24px;color:#fff;background:linear-gradient(135deg,#B8874F,#7A4F2A);padding:14px 30px;border-radius:999px;box-shadow:0 8px 24px rgba(122,79,42,.35)}
+.photo{position:absolute;right:30px;top:96px;width:236px;height:286px;background:#FFFFE0;border-radius:18px;border:8px solid #fff;box-shadow:0 18px 40px rgba(122,79,42,.3);transform:rotate(4deg);overflow:hidden}
 </style></head><body>
 <div class="glow"></div>
 <div class="tag">無料・登録不要</div>
@@ -60,8 +60,8 @@ h1{position:absolute;left:36px;top:180px;font-weight:900;font-size:35px;line-hei
 <div class="photo">
 <svg width="220" height="270" viewBox="0 0 220 270" xmlns="http://www.w3.org/2000/svg">
   <defs><filter id="blur"><feGaussianBlur stdDeviation="6"/></filter></defs>
-  <rect width="220" height="270" fill="#cfe6dc"/>
-  <rect y="190" width="220" height="80" fill="#b5d6c8"/>
+  <rect width="220" height="270" fill="#FAFAD2"/>
+  <rect y="190" width="220" height="80" fill="#DEB887"/>
   ${person(58, 70, 0.95, '#2f5d8c', mosaicFace())}
   ${person(160, 60, 0.95, '#c0392b', stampFace())}
   ${person(108, 150, 1.0, '#1f8a63', blurFace())}

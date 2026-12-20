@@ -1757,9 +1757,9 @@ img {
   align-items: center;
   gap: 2rem;
   padding: 1.5rem;
-  border: 1.5px solid #000000;
+  border: 1.5px solid #DEB887;
   border-radius: 16px;
-  background: #f4faf7;
+  background: linear-gradient(135deg, #FFFACD 0%, #FAFAD2 100%);
 }
 .masker-promo-footer-img {
   flex: 0 0 300px;
@@ -1799,14 +1799,14 @@ img {
 .masker-promo-btn {
   display: inline-block;
   font-weight: 800;
-  color: #12151c !important;
-  background: var(--accent-lime);
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #B8874F 0%, #7A4F2A 100%);
   border-radius: 999px;
   padding: 0.7rem 1.6rem;
   text-decoration: none;
 }
 .masker-promo-btn:hover {
-  background: var(--accent-lime-hover);
+  filter: brightness(1.08);
 }
 @media (max-width: 640px) {
   .masker-promo-footer {

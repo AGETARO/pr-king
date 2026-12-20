@@ -16,6 +16,7 @@ const THEMES = {
   travel: { bg: ['#1478b8', '#0a2f5c'], glow: '#6fd6ff', accent: '#ffd34d' },
   shopping: { bg: ['#c8102e', '#5a0614'], glow: '#ff6b6b', accent: '#fff3c4' },
   home: { bg: ['#1f6f6a', '#0a2c2a'], glow: '#7fe0c4', accent: '#ffd34d' },
+  masker: { bg: ['#B8874F', '#5A3A1E'], glow: '#FFFACD', accent: '#FFFACD' },
   print: { bg: ['#3b3f9e', '#151640'], glow: '#ff7ab6', accent: '#d7ff3a' },
 };
 
@@ -108,6 +109,10 @@ const SPECS = {
   'smbc-gold-100man-shugyo-guide': {
     theme: 'smbc', label: 'GOLD CHALLENGE', lines: ['ゴールド(NL)', '100万円修行'], sub: '対象外の支払いと達成ルート',
     scene: () => P.ring({ x: 430, y: 300, r: 140, pct: 0.78, color: '#f3d27a' }) + P.card({ x: 60, y: 500, w: 420, rot: -10, skin: 'gold', label: 'GOLD' }) + P.sparkle({ x: 160, y: 200, color: '#f3d27a', s: 1.3 }),
+  },
+  'kaomoza-pr-maker-guide': {
+    theme: 'masker', label: 'PR TOOL', lines: ['写真の顔隠しと', '広報文づくりを数分で'], sub: 'PTA・サークル・企業・自治体の広報に',
+    scene: () => P.phone({ x: 150, y: 190, s: 1.1, screen: P.screenLock(), rot: -6 }) + P.bubbles({ x: 380, y: 190, s: 0.9, c1: '#ffffff', c2: '#F5DEB3' }) + P.shield({ x: 470, y: 470, s: 0.8, color: '#FFFACD' }) + P.pill({ x: 220, y: 680, text: '無料・登録不要', bg: '#FFFACD', ink: '#3E2C1C', fs: 38 }) + P.sparkle({ x: 640, y: 140, color: '#FFFACD', s: 1.2 }),
   },
   welcome: {
     theme: 'brand', label: 'ABOUT', lines: ['Lifetime Moneyとは'], sub: 'カードと家計の「どっちがお得？」に答える',
