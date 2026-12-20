@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Script from 'next/script';
 import HeaderClock from '../components/HeaderClock';
 import AffiliateClickTracker from '../components/AffiliateClickTracker';
+import MaskerPromo from '../components/MaskerPromo';
 
 import { SITE_NAME, SITE_URL, SITE_TAGLINE, SITE_DESCRIPTION, withOg } from '../lib/site';
 
@@ -93,6 +94,9 @@ export default function RootLayout({ children }) {
         {/* Gizmodo Style Clean Footer */}
         <footer className="gizmodo-footer">
           <div className="footer-container">
+            {/* 運営者のサービス（かおモザ・PR MAKER）の宣伝エリア */}
+            <MaskerPromo variant="footer" />
+
             <div className="footer-top">
               <Link href="/" className="gizmodo-logo-pill footer-logo">
                 {SITE_NAME}

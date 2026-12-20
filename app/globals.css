@@ -1750,3 +1750,82 @@ img {
     white-space: nowrap;
   }
 }
+
+/* ===== 運営者のサービス（かおモザ・PR MAKER）の宣伝エリア（components/MaskerPromo.js） ===== */
+.masker-promo-footer {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.5rem;
+  border: 1.5px solid #000000;
+  border-radius: 16px;
+  background: #f4faf7;
+}
+.masker-promo-footer-img {
+  flex: 0 0 300px;
+  line-height: 0;
+}
+.masker-promo-footer-img img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.masker-promo-footer-body {
+  flex: 1;
+  min-width: 0;
+}
+.masker-promo-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+  margin-bottom: 0.6rem;
+  background: #ffffff;
+}
+.masker-promo-title {
+  font-size: 1.4rem;
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+}
+.masker-promo-desc {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+.masker-promo-btn {
+  display: inline-block;
+  font-weight: 800;
+  color: #12151c !important;
+  background: var(--accent-lime);
+  border-radius: 999px;
+  padding: 0.7rem 1.6rem;
+  text-decoration: none;
+}
+.masker-promo-btn:hover {
+  background: var(--accent-lime-hover);
+}
+@media (max-width: 640px) {
+  .masker-promo-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  .masker-promo-footer-img {
+    flex: none;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  .masker-promo-btn {
+    display: block;
+    text-align: center;
+  }
+}
+/* サイドバーの宣伝エリア: 右上の「運営者のサービス」表示が画像に重ならないよう上に余白 */
+.masker-promo-side {
+  padding-top: 2rem;
+}

@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import PromoBanner from './PromoBanner';
+import MaskerPromo from './MaskerPromo';
 
 // 注目記事のサムネイル（記事にアイキャッチがない場合のフォールバック）
 const FALLBACK_THUMBNAILS = [
@@ -30,6 +31,10 @@ export default function Sidebar({ clusters = [], pickupPosts = [], currentSlug =
     <aside className="gizmodo-sidebar">
       {/* 1. アフィリエイトバナー（もしもアフィリエイト）: 楽天トラベル → 楽天トラベル観光体験 */}
       <PromoBanner id="travel" />
+
+      {/* 1-1. 運営者のサービス（かおモザ・PR MAKER） */}
+      <MaskerPromo />
+
       <PromoBanner id="wideC" />
 
       {/* 1-2. アフィリエイトバナー（もしもアフィリエイト） */}
