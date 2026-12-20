@@ -113,6 +113,10 @@ const SPECS = {
     theme: 'brand', label: 'ABOUT', lines: ['Lifetime Moneyとは'], sub: 'カードと家計の「どっちがお得？」に答える',
     scene: () => P.chart({ x: 300, y: 140, w: 400, h: 300 }) + P.card({ x: 60, y: 420, w: 400, rot: -10, skin: 'lime', label: 'LIFETIME' }) + P.shield({ x: 480, y: 470, s: 0.75, color: '#3dd9c5' }) + P.coin({ x: 160, y: 250, r: 56 }),
   },
+  'year-end-money-tips-2026': {
+    theme: 'furusato', label: 'YEAR-END TIPS', lines: ['年末年始を', 'お得に過ごす方法'], sub: '帰省の高速道路を安く・おせちの選び方',
+    scene: () => P.gift({ x: 120, y: 360, s: 0.95, color: '#c0392b' }) + P.calendar({ x: 460, y: 140, s: 1.0, top: '#e2574c', big: '31', small: 'DEC' }) + P.card({ x: 330, y: 600, w: 340, rot: -8, skin: 'gold', label: 'ETC' }) + P.coin({ x: 140, y: 250, r: 50 }) + P.sparkle({ x: 400, y: 130, color: '#ffd34d', s: 1.2 }),
+  },
   'rakuten-card-merits': {
     theme: 'shopping', label: 'CREDIT CARD', lines: ['楽天カードの', 'メリット7つ'], sub: '年会費無料・還元率1%・楽天市場でさらに得',
     scene: () => P.bag({ x: 380, y: 150, s: 0.9 }) + P.card({ x: 80, y: 420, w: 460, rot: -10, skin: 'red', label: 'CARD' }) + P.pill({ x: 220, y: 230, text: '年会費0円', bg: '#fff3c4', fs: 42 }) + P.coin({ x: 610, y: 640, r: 60 }) + P.sparkle({ x: 640, y: 150, color: '#fff3c4', s: 1.2 }),
