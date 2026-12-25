@@ -114,6 +114,10 @@ const SPECS = {
     theme: 'masker', label: 'PR TOOL', lines: ['写真の顔隠しと', '広報文づくりを数分で'], sub: 'PTA・サークル・企業・自治体の広報に',
     scene: () => P.phone({ x: 150, y: 190, s: 1.1, screen: P.screenLock(), rot: -6 }) + P.bubbles({ x: 380, y: 190, s: 0.9, c1: '#ffffff', c2: '#F5DEB3' }) + P.shield({ x: 470, y: 470, s: 0.8, color: '#FFFACD' }) + P.pill({ x: 220, y: 680, text: '無料・登録不要', bg: '#FFFACD', ink: '#3E2C1C', fs: 38 }) + P.sparkle({ x: 640, y: 140, color: '#FFFACD', s: 1.2 }),
   },
+  'kakutei-shinkoku-stock-loss-year-end-2026': {
+    theme: 'rates', label: 'TAX RETURN', lines: ['株の損出しは', '12月28日までに'], sub: '確定申告と節税額の早見表',
+    scene: () => P.calendar({ x: 450, y: 140, s: 1.05, top: '#ff8a4c', big: '28', small: 'DEC' }) + P.receipt({ x: 120, y: 200, s: 1.05, rot: -6 }) + P.chart({ x: 300, y: 470, w: 360, h: 260, color: '#ffb259', bars: [0.85, 0.6, 0.72, 0.4, 0.55] }) + P.percentBadge({ x: 190, y: 640, r: 80, color: '#ffb259', text: '%' }) + P.sparkle({ x: 660, y: 120, color: '#ffb259' }),
+  },
   welcome: {
     theme: 'brand', label: 'ABOUT', lines: ['Lifetime Moneyとは'], sub: 'カードと家計の「どっちがお得？」に答える',
     scene: () => P.chart({ x: 300, y: 140, w: 400, h: 300 }) + P.card({ x: 60, y: 420, w: 400, rot: -10, skin: 'lime', label: 'LIFETIME' }) + P.shield({ x: 480, y: 470, s: 0.75, color: '#3dd9c5' }) + P.coin({ x: 160, y: 250, r: 56 }),
