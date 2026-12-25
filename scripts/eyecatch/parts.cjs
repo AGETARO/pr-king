@@ -147,7 +147,7 @@ function calendar({ x, y, s = 1, top = '#e2574c', big = '31', small = 'DEC' }) {
 }
 
 // ---------- calculator ----------
-function calculator({ x, y, s = 1 }) {
+function calculator({ x, y, s = 1, text = '0.5%' }) {
   const f = id('sh');
   let keys = '';
   for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
@@ -157,7 +157,7 @@ function calculator({ x, y, s = 1 }) {
   return `<g transform="translate(${x} ${y}) scale(${s})"><defs>${shadowDef(f, 20, .35)}</defs>
   <rect width="244" height="350" rx="28" fill="#20242f" filter="url(#${f})"/>
   <rect x="22" y="26" width="200" height="86" rx="14" fill="#cfe8d6"/>
-  <text x="206" y="88" text-anchor="end" font-family="Inter" font-weight="800" font-size="48" fill="#1c3a26">0.5%</text>${keys}</g>`;
+  <text x="206" y="88" text-anchor="end" font-family="Inter" font-weight="800" font-size="48" fill="#1c3a26">${text}</text>${keys}</g>`;
 }
 function percentBadge({ x, y, r = 70, color = '#d7ff3a', ink = '#12151c', text = '%' }) {
   const f = id('sh');
