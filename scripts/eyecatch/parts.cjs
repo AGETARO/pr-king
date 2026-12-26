@@ -418,4 +418,22 @@ function furusatoIcon({ x, y, s = 1, ring = '#ffd34d', roof = '#e2574c' }) {
   <text x="160" y="284" text-anchor="middle" font-family="'Noto Sans JP'" font-weight="900" font-size="30" fill="#3b2a17">ふるさと納税</text></g>`;
 }
 
-module.exports = { building, suitcase, plane, house, keyIcon, printer, bizCards, card, coin, coinStack, chart, shield, lock, phone, screenBars, screenLock, gift, calendar, calculator, percentBadge, pill, checklist, cart, parcel, tag, gasPump, receipt, gradCap, piggy, bag, laptop, bubbles, book, clock, ring, sparkle, vsBadge, medal, plant, nisaBadge, furusatoIcon };
+// 介護保険料のアイコン（オリジナルの図案）: 杖を持つ高齢の人とハート、上向きの矢印と円マーク
+function kaigoIcon({ x, y, s = 1, ring = '#ffd34d', accent = '#e2574c' }) {
+  const f = id('sh');
+  return `<g transform="translate(${x} ${y}) scale(${s})"><defs>${shadowDef(f, 20, .32)}</defs>
+  <circle cx="160" cy="160" r="160" fill="#ffffff" filter="url(#${f})"/>
+  <circle cx="160" cy="160" r="142" fill="none" stroke="${ring}" stroke-width="10"/>
+  <circle cx="135" cy="92" r="26" fill="#f2c9a8"/><path d="M112 82 q 23 -30 46 0" fill="#d9d9d9"/>
+  <path d="M100 230 L 108 150 q 4 -26 28 -26 h 4 q 26 0 30 26 L 176 230 Z" fill="#5b7cfa"/>
+  <path d="M170 150 l 34 34" stroke="#f2c9a8" stroke-width="16" stroke-linecap="round"/>
+  <path d="M206 186 v 70" stroke="#8a5a3a" stroke-width="9" stroke-linecap="round"/><path d="M206 186 q 0 -14 14 -14" stroke="#8a5a3a" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M118 230 v 32 M158 230 v 32" stroke="#3a4152" stroke-width="16" stroke-linecap="round"/>
+  <path d="M232 78 c -9 -14, -32 -7, -27 10 c 4 13, 27 23, 27 23 s 23 -10, 27 -23 c 5 -17, -18 -24, -27 -10 Z" fill="${accent}"/>
+  <text x="160" y="292" text-anchor="middle" font-family="'Noto Sans JP'" font-weight="900" font-size="30" fill="#3b2a17">介護保険料</text></g>`;
+}
+function upArrow({ x, y, s = 1, color = '#ff8a4c' }) {
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M60 0 L120 70 H84 V170 H36 V70 H0 Z" fill="${color}"/></g>`;
+}
+
+module.exports = { building, suitcase, plane, house, keyIcon, printer, bizCards, card, coin, coinStack, chart, shield, lock, phone, screenBars, screenLock, gift, calendar, calculator, percentBadge, pill, checklist, cart, parcel, tag, gasPump, receipt, gradCap, piggy, bag, laptop, bubbles, book, clock, ring, sparkle, vsBadge, medal, plant, nisaBadge, furusatoIcon, kaigoIcon, upArrow };

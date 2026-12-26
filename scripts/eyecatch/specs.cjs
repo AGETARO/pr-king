@@ -130,6 +130,10 @@ const SPECS = {
     theme: 'nisa', label: 'NEW NISA 2027', lines: ['新NISA、一括？', '毎月の積み立て？'], sub: '2027年の360万円の枠の使い方',
     scene: () => P.nisaBadge({ x: 90, y: 130, s: 1.0 }) + P.chart({ x: 330, y: 190, w: 380, h: 280, color: '#ffd34d' }) + P.card({ x: 250, y: 560, w: 360, rot: -8, skin: 'red', label: 'CARD' }) + P.pill({ x: 560, y: 520, text: '360万円', bg: '#ffd34d', fs: 42 }) + P.sparkle({ x: 660, y: 130, color: '#ffd34d', s: 1.2 }),
   },
+  'kaigo-hokenryo-2027-pension-savings': {
+    theme: 'home', label: 'PENSION & CARE', lines: ['介護保険料が', '2027年度から上がる？'], sub: '年金が増えた人・老後資金がある人への影響',
+    scene: () => P.kaigoIcon({ x: 120, y: 110, s: 1.0 }) + P.upArrow({ x: 520, y: 120, s: 1.0, color: '#ff8a4c' }) + P.coinStack({ x: 210, y: 790, n: 5, r: 58 }) + P.pill({ x: 520, y: 560, text: '13段階→22段階', bg: '#ffd34d', fs: 36 }) + P.sparkle({ x: 660, y: 330, color: '#ffd34d' }),
+  },
   welcome: {
     theme: 'brand', label: 'ABOUT', lines: ['Lifetime Moneyとは'], sub: 'カードと家計の「どっちがお得？」に答える',
     scene: () => P.chart({ x: 300, y: 140, w: 400, h: 300 }) + P.card({ x: 60, y: 420, w: 400, rot: -10, skin: 'lime', label: 'LIFETIME' }) + P.shield({ x: 480, y: 470, s: 0.75, color: '#3dd9c5' }) + P.coin({ x: 160, y: 250, r: 56 }),
