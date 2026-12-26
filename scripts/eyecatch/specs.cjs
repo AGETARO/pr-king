@@ -134,6 +134,14 @@ const SPECS = {
     theme: 'home', label: 'PENSION & CARE', lines: ['介護保険料が', '2027年度から上がる？'], sub: '年金が増えた人・老後資金がある人への影響',
     scene: () => P.kaigoIcon({ x: 120, y: 110, s: 1.0 }) + P.upArrow({ x: 520, y: 120, s: 1.0, color: '#ff8a4c' }) + P.coinStack({ x: 210, y: 790, n: 5, r: 58 }) + P.pill({ x: 520, y: 560, text: '13段階→22段階', bg: '#ffd34d', fs: 36 }) + P.sparkle({ x: 660, y: 330, color: '#ffd34d' }),
   },
+  'stock-account-security': {
+    theme: 'security', label: 'SECURITY', lines: ['証券口座の乗っ取りを', '防いでお金を守る'], sub: '今すぐ設定したい7つの対策',
+    scene: () => P.phone({ x: 140, y: 180, s: 1.1, screen: P.screenLock(), rot: -6 }) + P.shield({ x: 430, y: 160, s: 1.0, color: '#3dd9c5' }) + P.chart({ x: 360, y: 500, w: 340, h: 240, color: '#3dd9c5' }) + P.pill({ x: 250, y: 700, text: '多要素認証をON', bg: '#3dd9c5', fs: 36 }) + P.sparkle({ x: 660, y: 140, color: '#3dd9c5' }),
+  },
+  'credit-card-leak-protection-business': {
+    theme: 'security', label: 'SECURITY', lines: ['クレジットカードの', '情報漏えい対策'], sub: '会社員・個人事業主が自分のお金を守る',
+    scene: () => P.card({ x: 170, y: 420, w: 380, rot: -10, skin: 'navy', label: 'BUSINESS' }) + P.lock({ x: 470, y: 170, s: 1.1, color: '#3dd9c5' }) + P.shield({ x: 520, y: 470, s: 0.8, color: '#3dd9c5' }) + P.pill({ x: 250, y: 260, text: '利用通知をON', bg: '#3dd9c5', fs: 38 }) + P.sparkle({ x: 660, y: 120, color: '#3dd9c5' }),
+  },
   welcome: {
     theme: 'brand', label: 'ABOUT', lines: ['Lifetime Moneyとは'], sub: 'カードと家計の「どっちがお得？」に答える',
     scene: () => P.chart({ x: 300, y: 140, w: 400, h: 300 }) + P.card({ x: 60, y: 420, w: 400, rot: -10, skin: 'lime', label: 'LIFETIME' }) + P.shield({ x: 480, y: 470, s: 0.75, color: '#3dd9c5' }) + P.coin({ x: 160, y: 250, r: 56 }),
