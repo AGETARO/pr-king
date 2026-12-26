@@ -122,6 +122,14 @@ const SPECS = {
     theme: 'nisa', label: 'iDeCo', lines: ['40代・50代の会社員', 'こそiDeCo'], sub: '節税額を年収・年齢別にシミュレーション',
     scene: () => P.coinStack({ x: 170, y: 760, n: 6, r: 62 }) + P.chart({ x: 290, y: 150, w: 420, h: 300, color: '#ffd34d' }) + P.calculator({ x: 400, y: 500, s: 0.95, text: '¥108K' }) + P.pill({ x: 220, y: 300, text: '今からでも間に合う', bg: '#ffd34d', fs: 36 }) + P.sparkle({ x: 660, y: 130, color: '#ffd34d', s: 1.2 }),
   },
+  'furusato-onestop-deadline-0110': {
+    theme: 'furusato', label: 'FURUSATO TAX', lines: ['ワンストップ特例は', '1月10日まで'], sub: '申請のやり方と、間に合わないときの確定申告',
+    scene: () => P.calendar({ x: 450, y: 140, s: 1.05, top: '#e2574c', big: '10', small: 'JAN' }) + P.receipt({ x: 120, y: 200, s: 1.05, rot: -6 }) + P.phone({ x: 380, y: 430, s: 0.9, screen: P.screenLock(), rot: 8 }) + P.pill({ x: 560, y: 700, text: 'オンライン申請OK', bg: '#ffd34d', fs: 36 }) + P.sparkle({ x: 660, y: 120, color: '#ffd34d' }),
+  },
+  'new-nisa-2027-lump-sum-vs-monthly': {
+    theme: 'nisa', label: 'NEW NISA 2027', lines: ['新NISA、一括？', '毎月の積み立て？'], sub: '2027年の360万円の枠の使い方',
+    scene: () => P.chart({ x: 280, y: 150, w: 430, h: 310, color: '#ffd34d' }) + P.calendar({ x: 90, y: 200, s: 0.9, top: '#8b6cf0', big: '1', small: 'JAN' }) + P.card({ x: 260, y: 540, w: 380, rot: -8, skin: 'red', label: 'CARD' }) + P.pill({ x: 560, y: 500, text: '360万円', bg: '#ffd34d', fs: 42 }) + P.sparkle({ x: 660, y: 120, color: '#ffd34d', s: 1.2 }),
+  },
   welcome: {
     theme: 'brand', label: 'ABOUT', lines: ['Lifetime Moneyとは'], sub: 'カードと家計の「どっちがお得？」に答える',
     scene: () => P.chart({ x: 300, y: 140, w: 400, h: 300 }) + P.card({ x: 60, y: 420, w: 400, rot: -10, skin: 'lime', label: 'LIFETIME' }) + P.shield({ x: 480, y: 470, s: 0.75, color: '#3dd9c5' }) + P.coin({ x: 160, y: 250, r: 56 }),
