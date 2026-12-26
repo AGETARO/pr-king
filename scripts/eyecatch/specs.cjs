@@ -115,8 +115,8 @@ const SPECS = {
     scene: () => P.phone({ x: 150, y: 190, s: 1.1, screen: P.screenLock(), rot: -6 }) + P.bubbles({ x: 380, y: 190, s: 0.9, c1: '#ffffff', c2: '#F5DEB3' }) + P.shield({ x: 470, y: 470, s: 0.8, color: '#FFFACD' }) + P.pill({ x: 220, y: 680, text: '無料・登録不要', bg: '#FFFACD', ink: '#3E2C1C', fs: 38 }) + P.sparkle({ x: 640, y: 140, color: '#FFFACD', s: 1.2 }),
   },
   'kakutei-shinkoku-stock-loss-year-end-2026': {
-    theme: 'rates', label: 'TAX RETURN', lines: ['株の損出しは', '12月28日までに'], sub: '確定申告と節税額の早見表',
-    scene: () => P.calendar({ x: 450, y: 140, s: 1.05, top: '#ff8a4c', big: '28', small: 'DEC' }) + P.receipt({ x: 120, y: 200, s: 1.05, rot: -6 }) + P.chart({ x: 300, y: 470, w: 360, h: 260, color: '#ffb259', bars: [0.85, 0.6, 0.72, 0.4, 0.55] }) + P.percentBadge({ x: 190, y: 640, r: 80, color: '#ffb259', text: '%' }) + P.sparkle({ x: 660, y: 120, color: '#ffb259' }),
+    theme: 'rates', label: 'TAX RETURN', lines: ['株の確定申告', '2026年分のやり方'], sub: '損益通算・繰越控除・年間取引報告書の見方',
+    scene: () => P.calendar({ x: 450, y: 140, s: 1.05, top: '#ff8a4c', big: '15', small: 'MAR' }) + P.receipt({ x: 120, y: 200, s: 1.05, rot: -6 }) + P.chart({ x: 300, y: 470, w: 360, h: 260, color: '#ffb259', bars: [0.85, 0.6, 0.72, 0.4, 0.55] }) + P.percentBadge({ x: 190, y: 640, r: 80, color: '#ffb259', text: '%' }) + P.sparkle({ x: 660, y: 120, color: '#ffb259' }),
   },
   'ideco-40s-50s-salaryman-tax-saving': {
     theme: 'nisa', label: 'iDeCo', lines: ['40代・50代の会社員', 'こそiDeCo'], sub: '節税額を年収・年齢別にシミュレーション',
