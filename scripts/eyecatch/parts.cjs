@@ -394,4 +394,28 @@ function building({ x, y, s = 1, color = '#e9edf2', win = '#9fd8f0' }) {
   <rect x="90" y="400" width="60" height="40" rx="4" fill="#3a4050"/></g>`;
 }
 
-module.exports = { building, suitcase, plane, house, keyIcon, printer, bizCards, card, coin, coinStack, chart, shield, lock, phone, screenBars, screenLock, gift, calendar, calculator, percentBadge, pill, checklist, cart, parcel, tag, gasPump, receipt, gradCap, piggy, bag, laptop, bubbles, book, clock, ring, sparkle, vsBadge, medal, plant };
+// ---------- NISA・ふるさと納税のアイコン（どちらもオリジナルの図案。公式ロゴではない） ----------
+function nisaBadge({ x, y, s = 1, color = '#ffd34d', ink = '#2a1a6b' }) {
+  const f = id('sh');
+  return `<g transform="translate(${x} ${y}) scale(${s})"><defs>${shadowDef(f, 20, .32)}</defs>
+  <rect width="300" height="300" rx="56" fill="#ffffff" filter="url(#${f})"/>
+  <rect x="18" y="18" width="264" height="264" rx="42" fill="none" stroke="${color}" stroke-width="10"/>
+  <text x="150" y="92" text-anchor="middle" font-family="'Noto Sans JP'" font-weight="900" font-size="44" fill="${ink}" opacity=".75">新</text>
+  <text x="150" y="182" text-anchor="middle" font-family="Inter" font-weight="900" font-size="92" letter-spacing="-2" fill="${ink}">NISA</text>
+  <rect x="58" y="206" width="184" height="54" rx="27" fill="${color}"/>
+  <text x="150" y="243" text-anchor="middle" font-family="'Noto Sans JP'" font-weight="900" font-size="30" fill="${ink}">非課税</text></g>`;
+}
+function furusatoIcon({ x, y, s = 1, ring = '#ffd34d', roof = '#e2574c' }) {
+  const f = id('sh');
+  return `<g transform="translate(${x} ${y}) scale(${s})"><defs>${shadowDef(f, 20, .32)}</defs>
+  <circle cx="160" cy="160" r="160" fill="#ffffff" filter="url(#${f})"/>
+  <circle cx="160" cy="160" r="142" fill="none" stroke="${ring}" stroke-width="10"/>
+  <path d="M40 210 C 90 150, 140 160, 180 190 C 220 150, 260 150, 290 190 L 290 230 L 40 230 Z" fill="#7cc46a"/>
+  <path d="M40 230 C 120 200, 200 205, 290 230 L 280 250 L 50 250 Z" fill="#5aa84f"/>
+  <path d="M112 150 L160 108 L208 150 Z" fill="${roof}"/><rect x="124" y="148" width="72" height="56" rx="4" fill="#fff3dc"/>
+  <rect x="150" y="168" width="20" height="36" rx="3" fill="#8a4b3a"/>
+  <path d="M238 92 c -10 -16, -36 -8, -30 12 c 4 14, 30 26, 30 26 s 26 -12, 30 -26 c 6 -20, -20 -28, -30 -12 Z" fill="${roof}"/>
+  <text x="160" y="284" text-anchor="middle" font-family="'Noto Sans JP'" font-weight="900" font-size="30" fill="#3b2a17">ふるさと納税</text></g>`;
+}
+
+module.exports = { building, suitcase, plane, house, keyIcon, printer, bizCards, card, coin, coinStack, chart, shield, lock, phone, screenBars, screenLock, gift, calendar, calculator, percentBadge, pill, checklist, cart, parcel, tag, gasPump, receipt, gradCap, piggy, bag, laptop, bubbles, book, clock, ring, sparkle, vsBadge, medal, plant, nisaBadge, furusatoIcon };
